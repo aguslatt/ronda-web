@@ -68,22 +68,22 @@ export const hero = {
   // sin texto y alineadas para que el sillón quede quieto.
   steps: [
     {
-      image: { name: 'sillon-vacio', alt: 'El set de la campaña: el sillón Chesterfield vacío, con un paquete de Romance en un cubo al costado.' },
+      image: { name: 'cut-sofa-vacio', alt: 'El sillón Chesterfield del set de la campaña, vacío.' },
       headline: 'Hay alguien a quien le debés un poco de tu tiempo.',
       triad: ['Para recuperar un poco', 'El mate que te debo', 'de todo lo que nos perdimos'],
     },
     {
-      image: { name: 'sillon-amigas', alt: 'Dos amigas comparten un mate sentadas en el sillón.' },
+      image: { name: 'cut-sofa-amigas', alt: 'Dos amigas comparten un mate sentadas en el sillón.' },
       headline: 'Siempre hay tiempo para un mate.',
       triad: ['Por los recuerdos que vivimos', 'El mate que te debo', 'y los que nos quedan por vivir'],
     },
     {
-      image: { name: 'sillon-abuela-nieta', alt: 'Una abuela y su nieta comparten un mate en el sillón.' },
+      image: { name: 'cut-sofa-abuela-nieta', alt: 'Una abuela y su nieta comparten un mate en el sillón.' },
       headline: 'Te debía mucho más que un mate.',
       triad: ['Por las historias que nos unen', 'El mate que te debo', 'y todas las que nos quedan por vivir'],
     },
     {
-      image: { name: 'sillon-padre-hijo', alt: 'Un padre le alcanza un mate a su hijo, que sostiene una carta, en el sillón.' },
+      image: { name: 'cut-sofa-padre-hijo', alt: 'Un padre le alcanza un mate a su hijo, que sostiene una carta, en el sillón.' },
       headline: 'Te debía mucho más que un mate.',
       triad: ['Para recuperar un poco', 'El mate que te debo', 'de todo el tiempo que nos perdimos'],
     },
@@ -227,6 +227,7 @@ export const audience = {
     {
       key: 'ahora',
       tab: 'Ahora',
+      image: { name: 'cut-sofa-juli-sola', alt: 'Juli sola en el sillón del set, antes del reencuentro.' } satisfies ImageRef,
       rows: [
         { verb: 'Siente', text: 'Siente que el mate es su compañía cuando está solo y que compartirlo genera cercanía. Extraña las juntadas, pero no lo suficiente para organizarlas: si nadie propone, no pasa nada, y no lo vive como una pérdida.' },
         { verb: 'Piensa', text: 'Piensa que el mate es una costumbre más que un momento de encuentro. No piensa en marcas, piensa en sabor y suavidad. Romance, si la registró, es "una yerba más" o "algo de pareja". Nunca la pensó como una yerba para ofrecer.' },
@@ -236,6 +237,7 @@ export const audience = {
     {
       key: 'despues',
       tab: 'Luego de ver la comunicación',
+      image: { name: 'cut-sofa-amigas', alt: 'Juli y Andy comparten un mate en el sillón.' } satisfies ImageRef,
       rows: [
         { verb: 'Sienta', text: 'Sienta que ofrecer un mate es la forma más simple de estar con alguien, y que no necesita una juntada para hacerlo: alcanza con que haya alguien al lado.' },
         { verb: 'Piense', text: 'Piense que Romance es la yerba que se ofrece. Que cuando la ve en la góndola, la asociación que hoy es latente ("compartir") aparezca por sobre "una yerba más".' },
@@ -307,6 +309,7 @@ export const concept = {
     screen: 'Miércoles y jueves. 70 supermercados. Coto y Jumbo. CABA y GBA.',
   },
   launch: { piece: 'Pieza 1', where: 'YouTube, Instagram y TikTok, abril' },
+  launchCutout: { name: 'cut-agustina', alt: 'Agustina, protagonista del video de lanzamiento.' } satisfies ImageRef,
 }
 
 /* 7.5 · Idea creativa: el Buzón Romance -------------------------------------------- */
@@ -391,6 +394,7 @@ export const testimonials = {
       people: 'Juli y Andy',
       reader: 'Juli',
       video: videos.amistad,
+      sofa: 'cut-sofa-amigas' as ImageName,
       question: '¿Tenés algún amigo con el que antes te veías muchísimo y ahora casi nada?',
       answer: 'Tengo una de mis mejores amigas, con la que hablamos todo el tiempo, pero bueno, como andamos medio complicadas, por lo general no podemos vernos.',
       letter: [
@@ -407,6 +411,7 @@ export const testimonials = {
       people: 'Liliana y Mikaela',
       reader: 'Liliana',
       video: videos.abuela,
+      sofa: 'cut-sofa-abuela-nieta' as ImageName,
       question: '¿Sentís que últimamente compartís poco tiempo con tus nietos?',
       answer: 'Ay la verdad que sí, sé que es una etapa de la vida en la que ellos estudian, trabajan, tienen sus tiempos, y yo tengo que entenderlo. Me encantaría pero… igual los amo mucho.',
       letter: [
@@ -423,6 +428,7 @@ export const testimonials = {
       people: 'Facundo y Guillermo',
       reader: 'Facundo',
       video: videos.padre,
+      sofa: 'cut-sofa-padre-hijo' as ImageName,
       question: '¿Sentís que compartís suficiente tiempo con tu papá?',
       answer: 'No sé si suficiente. Nos vemos, hablamos cada tanto, pero al no vivir con él, un poco se complica la diaria.',
       letter: [

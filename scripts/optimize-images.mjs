@@ -12,11 +12,13 @@ const OUT = path.join(root, 'public', 'img')
 const MANIFEST = path.join(root, 'src', 'data', 'images.generated.json')
 
 const jobs = [
-  // El sillón: fotografías del set de los testimoniales, alineadas para que el sillón no se mueva
-  { name: 'sillon-vacio', file: 'sillon-vacio.jpg', widths: [800, 1200, 1600] },
-  { name: 'sillon-amigas', file: 'sillon-amigas.jpg', widths: [800, 1200, 1600] },
-  { name: 'sillon-abuela-nieta', file: 'sillon-abuela-nieta.jpg', widths: [800, 1200, 1600] },
-  { name: 'sillon-padre-hijo', file: 'sillon-padre-hijo.jpg', widths: [800, 1200, 1600] },
+  // Recortes (fondo quitado): el sillón con cada pareja, alineados entre sí; Juli sola; Agustina
+  { name: 'cut-sofa-vacio', file: 'cut-sofa-vacio.png', widths: [420, 666], quality: 86 },
+  { name: 'cut-sofa-amigas', file: 'cut-sofa-amigas.png', widths: [420, 666], quality: 86 },
+  { name: 'cut-sofa-abuela-nieta', file: 'cut-sofa-abuela-nieta.png', widths: [420, 666], quality: 86 },
+  { name: 'cut-sofa-padre-hijo', file: 'cut-sofa-padre-hijo.png', widths: [420, 666], quality: 86 },
+  { name: 'cut-sofa-juli-sola', file: 'cut-sofa-juli-sola.png', widths: [420, 666], quality: 86 },
+  { name: 'cut-agustina', file: 'cut-agustina.png', widths: [600, 1200], quality: 84 },
   // Key visual (Figura 25) y serie gráfica (piezas 7 a 10)
   { name: 'key-visual', file: 'key-visual.jpg', widths: [800, 1280, 1920], quality: 82 },
   { name: 'grafica-01', file: 'grafica-01.jpg', widths: [640, 1280, 1920], quality: 82 },

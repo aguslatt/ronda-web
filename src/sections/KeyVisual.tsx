@@ -10,7 +10,7 @@ export function KeyVisual() {
   const series = pieces.groups[0].items.find((item) => item.n === '7 a 10')!
 
   return (
-    <section id={k.id} className="lamina keyvisual" aria-labelledby={`${k.id}-titulo`}>
+    <section id={k.id} className="lamina lamina--verde keyvisual" aria-labelledby={`${k.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={k.refs} chapter={chapters.creative} title={k.title} titleId={`${k.id}-titulo`} />
         <p className="lamina__lede">{k.text}</p>

@@ -54,7 +54,7 @@ Todo respeta `prefers-reduced-motion`.
 | Textos, cifras, fechas, imágenes y videos | `src/content.ts` |
 | Respuestas del asistente | `src/data/ronda-kb.json` |
 | Láminas | `src/sections/` |
-| Estilos | `src/styles/global.css`, `brief.css`, `widgets.css` |
+| Estilos | `src/styles/global.css`, `brief.css`, `fields.css` (campos de color, recortes y formas), `widgets.css` |
 
 ### Imágenes
 
@@ -63,7 +63,7 @@ Todo respeta `prefers-reduced-motion`.
 3. `npm run images` regenera los WebP en `public/img/` y el manifiesto de dimensiones.
 4. Usarlo desde `src/content.ts` por su nombre.
 
-Las fotos del sillón (`sillon-*.jpg`) están alineadas entre sí para que el sillón no se mueva en la portada.
+Los recortes (`cut-*.png`) tienen el fondo quitado; los del sillón están alineados entre sí para que el sillón no se mueva en la portada.
 
 ### Videos
 

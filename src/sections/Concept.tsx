@@ -6,13 +6,16 @@ import { Picture } from '../components/Picture'
 /** 7.2 a 7.4: concepto, firma, reason why y tono, con el video de lanzamiento y su guion. */
 export function Concept() {
   return (
-    <section id={c.id} className="lamina concept" aria-labelledby={`${c.id}-titulo`}>
+    <section id={c.id} className="lamina lamina--rojo concept" aria-labelledby={`${c.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={c.refs} chapter={chapters.creative} title={c.title} titleId={`${c.id}-titulo`} />
 
         <div className="concept__name">
           <p className="concept__origin">{c.origin}</p>
-          <p className="concept__big">{c.name}</p>
+          <div className="concept__row">
+            <p className="concept__big">{c.name}</p>
+            <Picture name="romance-tradicional" alt="" sizes="220px" className="concept__pack" />
+          </div>
         </div>
 
         <div className="concept__cols">
@@ -30,7 +33,6 @@ export function Concept() {
           <div className="reasons__intro">
             <p className="tag">{c.reasonLabel}</p>
             <p>{c.reasonIntro}</p>
-            <Picture name="romance-tradicional" alt="" sizes="160px" className="reasons__pack" />
           </div>
           <ol className="reasons__list">
             {c.reasons.map((reason) => (
@@ -64,6 +66,11 @@ export function Concept() {
                 </p>
                 <VideoPlayer video={videos.lanzamiento} />
               </div>
+              <div className="launch__side">
+                <figure className="launch__cut">
+                  <span className="launch__disc" aria-hidden="true" />
+                  <Picture name={c.launchCutout.name} alt={c.launchCutout.alt} sizes="(min-width: 900px) 28vw, 80vw" />
+                </figure>
               <div className="script" tabIndex={0} role="region" aria-label={`${c.script.label} del video de lanzamiento`}>
                 <p className="tag">{c.script.label}</p>
                 <p className="script__speaker">{c.script.speaker}</p>
@@ -73,6 +80,7 @@ export function Concept() {
                   </p>
                 ))}
                 <p className="script__screen">{c.script.screen}</p>
+              </div>
               </div>
             </div>
           </article>

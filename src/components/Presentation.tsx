@@ -40,7 +40,7 @@ function Visual({ id }: { id: string }) {
     case 'insight':
       return (
         <figure className="pv pv--photo">
-          <Picture name="sillon-vacio" alt="" sizes="70vw" />
+          <Picture name="cut-sofa-vacio" alt="" sizes="60vw" />
         </figure>
       )
     case 'concepto':

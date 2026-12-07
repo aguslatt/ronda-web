@@ -12,7 +12,7 @@ export function Objectives() {
   const [ref, inView] = useInView<HTMLDivElement>(0.3)
 
   return (
-    <section id={o.id} className="lamina objectives" aria-labelledby={`${o.id}-titulo`}>
+    <section id={o.id} className="lamina lamina--verde objectives" aria-labelledby={`${o.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={o.refs} chapter={chapters.brief} title={o.title} titleId={`${o.id}-titulo`} />
 

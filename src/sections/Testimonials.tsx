@@ -23,7 +23,7 @@ export function Testimonials() {
   }
 
   return (
-    <section id={t.id} className="lamina testimonials" aria-labelledby={`${t.id}-titulo`}>
+    <section id={t.id} className="lamina lamina--rojo testimonials" aria-labelledby={`${t.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={t.refs} chapter={chapters.creative} title={t.title} titleId={`${t.id}-titulo`} />
         <p className="lamina__lede">{t.text}</p>
@@ -40,6 +40,10 @@ export function Testimonials() {
               tabIndex={index === active ? 0 : -1}
               onClick={() => setActive(index)}
             >
+              <span className="stories__set" aria-hidden="true">
+                <span className="stories__disc" />
+                <Picture name={item.sofa} alt="" sizes="(min-width: 900px) 24vw, 30vw" />
+              </span>
               <span className="stories__piece">{item.piece}</span>
               <strong>{item.name}</strong>
               <span className="stories__people">{item.people}</span>

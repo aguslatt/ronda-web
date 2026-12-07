@@ -11,12 +11,20 @@ export function Closing() {
           <Picture name={site.logoLight.name} alt={site.logoLight.alt} sizes="160px" className="closing__logo" />
           <span>{site.boardTag}</span>
         </div>
-        <h2 id={`${c.id}-titulo`} className="closing__title">
-          {c.lines.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </h2>
-        <p className="closing__sub">{c.sub}</p>
+        <div className="closing__hero">
+          <div>
+            <h2 id={`${c.id}-titulo`} className="closing__title">
+              {c.lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </h2>
+            <p className="closing__sub">{c.sub}</p>
+          </div>
+          <figure className="closing__set">
+            <span className="closing__disc" aria-hidden="true" />
+            <Picture name="cut-sofa-padre-hijo" alt="Facundo y su papá, Guillermo, comparten un mate en el sillón." sizes="(min-width: 900px) 40vw, 90vw" />
+          </figure>
+        </div>
         <div className="closing__grid">
           <div>
             <p className="closing__tag">{c.teamLabel}</p>

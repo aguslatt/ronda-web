@@ -1,38 +1,50 @@
 {
-  "sillon-vacio": {
-    "width": 1600,
-    "height": 900,
+  "cut-sofa-vacio": {
+    "width": 666,
+    "height": 592,
     "widths": [
-      800,
-      1200,
-      1600
+      420,
+      666
     ]
   },
-  "sillon-amigas": {
-    "width": 1600,
-    "height": 900,
+  "cut-sofa-amigas": {
+    "width": 666,
+    "height": 592,
     "widths": [
-      800,
-      1200,
-      1600
+      420,
+      666
     ]
   },
-  "sillon-abuela-nieta": {
-    "width": 1600,
-    "height": 900,
+  "cut-sofa-abuela-nieta": {
+    "width": 666,
+    "height": 592,
     "widths": [
-      800,
-      1200,
-      1600
+      420,
+      666
     ]
   },
-  "sillon-padre-hijo": {
-    "width": 1600,
-    "height": 900,
+  "cut-sofa-padre-hijo": {
+    "width": 666,
+    "height": 592,
     "widths": [
-      800,
-      1200,
-      1600
+      420,
+      666
+    ]
+  },
+  "cut-sofa-juli-sola": {
+    "width": 666,
+    "height": 592,
+    "widths": [
+      420,
+      666
+    ]
+  },
+  "cut-agustina": {
+    "width": 1200,
+    "height": 1065,
+    "widths": [
+      600,
+      1200
     ]
   },
   "key-visual": {

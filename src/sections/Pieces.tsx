@@ -13,7 +13,7 @@ function cover(piece: Piece) {
 /** 7.7: las 15 piezas de la carpeta de anexos, cada una abre en el visor. */
 export function Pieces() {
   return (
-    <section id={p.id} className="lamina pieces" aria-labelledby={`${p.id}-titulo`}>
+    <section id={p.id} className="lamina lamina--crema pieces" aria-labelledby={`${p.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={p.refs} chapter={chapters.creative} title={p.title} titleId={`${p.id}-titulo`} />
         <p className="lamina__lede">{p.text}</p>

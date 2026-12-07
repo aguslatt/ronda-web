@@ -1,0 +1,1478 @@
+/* ==========================================================================
+   Campos de color, recortes y formas
+   Cada lámina es un campo de color de la paleta del paquete (rojo, verde, crema,
+   cuero). Las fotos del set van recortadas, sobre círculos y arcos de color.
+   Las etiquetas son cápsulas de color, como en las láminas de las piezas.
+   ========================================================================== */
+
+/* Encabezado siempre sólido; el acceso flotante del asistente se retira (está en el encabezado) */
+.site-header,
+.site-header.is-scrolled {
+  background: rgba(240, 222, 201, 0.97);
+  box-shadow: 0 1px 0 var(--linea);
+}
+
+.assistant-launcher {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Etiquetas: cápsulas de color
+   -------------------------------------------------------------------------- */
+.tag {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.42rem 0.8rem 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--blanco);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.tag::before {
+  width: 0.42em;
+  height: 0.42em;
+}
+
+.bh__row {
+  align-items: center;
+}
+
+.bh__refs {
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: var(--blanco);
+  letter-spacing: 0.14em;
+}
+
+.bh__refs strong {
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------------------------
+   Campos
+   -------------------------------------------------------------------------- */
+.lamina {
+  border-top: 0;
+}
+
+.lamina--crema {
+  background: var(--crema);
+}
+
+.lamina--kraft {
+  background: var(--kraft);
+}
+
+.lamina--rojo {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.lamina--verde {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.lamina--cuero {
+  background: var(--cuero-2);
+  color: var(--blanco);
+}
+
+.lamina--rojo .bh__row,
+.lamina--verde .bh__row,
+.lamina--cuero .bh__row {
+  border-color: rgba(255, 246, 238, 0.4);
+}
+
+.lamina--rojo .bh__title,
+.lamina--verde .bh__title,
+.lamina--cuero .bh__title {
+  color: var(--blanco);
+}
+
+.lamina--rojo .bh__chapter,
+.lamina--verde .bh__chapter,
+.lamina--cuero .bh__chapter {
+  color: var(--blanco);
+}
+
+.lamina--rojo .bh__refs,
+.lamina--verde .bh__refs {
+  background: var(--blanco);
+  color: var(--rojo);
+}
+
+.lamina--verde .bh__refs {
+  color: var(--verde);
+}
+
+.lamina--rojo .tag {
+  background: var(--blanco);
+  color: var(--rojo);
+}
+
+.lamina--verde .tag {
+  background: var(--blanco);
+  color: var(--verde);
+}
+
+.lamina--cuero .tag {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.lamina--rojo .note,
+.lamina--verde .note,
+.lamina--cuero .note,
+.lamina--rojo figure figcaption,
+.lamina--verde figure figcaption {
+  color: rgba(255, 246, 238, 0.78);
+}
+
+.lamina--rojo .piece-label,
+.lamina--verde .piece-label,
+.lamina--rojo .piece-label strong,
+.lamina--verde .piece-label strong {
+  color: var(--blanco);
+}
+
+.lamina--rojo .numbers li,
+.lamina--verde .numbers li {
+  border-color: var(--blanco);
+}
+
+.lamina--rojo .numbers strong,
+.lamina--verde .numbers strong,
+.lamina--rojo .numbers__label,
+.lamina--verde .numbers__label {
+  color: var(--blanco);
+}
+
+.lamina--rojo .numbers__sub,
+.lamina--verde .numbers__sub {
+  color: rgba(255, 246, 238, 0.78);
+}
+
+.total .tag {
+  color: var(--blanco);
+}
+
+.action {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.concept .reasons {
+  grid-template-columns: 1fr;
+}
+
+.concept .reasons__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.concept .reasons__intro .tag {
+  margin: 0;
+}
+
+/* Las tarjetas claras conservan el texto oscuro */
+.guess,
+.cluster,
+.script,
+.letter,
+.systems li,
+.media__result,
+.flow,
+.shift--ahora {
+  color: var(--tinta);
+}
+
+/* Formas compartidas: el disco detrás de un recorte y la sombra del piso */
+.disc {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   Portada en rojo: la serie gráfica en vivo, con el sillón recortado
+   -------------------------------------------------------------------------- */
+.hero {
+  --foot-h: 4.5rem;
+  position: relative;
+  height: calc(var(--steps, 4) * 100svh);
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.hero__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) var(--foot-h);
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hero__piece {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.6rem, 1.6svh, 1.2rem);
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding: calc(var(--header-h) + clamp(0.75rem, 3.2svh, 2.5rem)) var(--gutter) 0;
+  text-align: center;
+}
+
+.hero__logo {
+  width: clamp(84px, 6vw + 1rem, 130px);
+  height: auto;
+}
+
+.hero__headline {
+  max-width: 16em;
+  color: var(--blanco);
+  font-size: clamp(2rem, min(5.6vw, 8svh), 6rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hero__word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.hero__word > span {
+  display: inline-block;
+  animation: word-in 720ms var(--ease) both;
+  animation-delay: calc(var(--i) * 48ms);
+}
+
+@keyframes word-in {
+  from {
+    transform: translateY(108%);
+  }
+}
+
+.hero__triad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.8rem, 2.4vw, 2.2rem);
+  width: min(100%, 48rem);
+  font-size: clamp(0.62rem, 0.5rem + 0.45vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  animation: fade-in 700ms 260ms var(--ease) both;
+}
+
+.hero__triad span:first-child {
+  text-align: right;
+}
+
+.hero__triad span:last-child {
+  text-align: left;
+}
+
+/* El concepto, como etiqueta de color: crema con letra verde */
+.hero__triad strong {
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--verde);
+  font-size: 1.3em;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero__set {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+}
+
+.hero__disc {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: auto;
+  height: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blanco);
+  transform: translateX(-50%);
+}
+
+.hero__floor {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  width: min(58vw, calc(var(--set-h, 60svh) * 1.1));
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 8, 8, 0.55), rgba(40, 8, 8, 0));
+  transform: translateX(-50%);
+}
+
+.hero__cut {
+  position: absolute;
+  left: 50%;
+  bottom: 3.5%;
+  width: auto;
+  height: 96%;
+  max-width: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+  transition:
+    opacity 550ms var(--ease),
+    transform 700ms var(--ease);
+}
+
+.hero__cut.is-on {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.hero__foot {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem var(--gutter);
+  background: var(--rojo-2);
+}
+
+.hero__id h1 {
+  font-size: clamp(0.62rem, 0.58rem + 0.2vw, 0.74rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.hero__id p {
+  color: rgba(255, 246, 238, 0.75);
+  font-size: 0.78rem;
+}
+
+.hero__steps {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.hero__steps button {
+  display: grid;
+  place-items: center;
+  width: clamp(2.4rem, 4vw, 3.5rem);
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hero__tick {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 246, 238, 0.28);
+}
+
+.hero__tick::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--blanco);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+}
+
+.hero__cta {
+  justify-self: end;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--rojo);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hero__cta::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.6em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.2em) rotate(45deg);
+}
+
+@media (max-aspect-ratio: 3 / 4) {
+  .hero__piece {
+    padding-top: calc(var(--header-h) + 4svh);
+  }
+
+  .hero__headline {
+    font-size: clamp(1.9rem, 9vw, 3.6rem);
+  }
+
+  .hero__triad {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+    text-align: center;
+  }
+
+  .hero__triad span:first-child,
+  .hero__triad span:last-child {
+    text-align: center;
+  }
+
+  .hero__triad strong {
+    justify-self: center;
+    order: -1;
+  }
+
+  .hero__cut {
+    height: auto;
+    width: 96vw;
+  }
+
+  .hero__disc {
+    height: auto;
+    width: 78vw;
+    bottom: 12%;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    --foot-h: 6.5rem;
+  }
+
+  .hero__foot {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'id id' 'steps cta';
+    gap: 0.3rem 1rem;
+  }
+
+  .hero__id {
+    grid-area: id;
+  }
+
+  .hero__steps {
+    grid-area: steps;
+  }
+
+  .hero__cta {
+    grid-area: cta;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Diagnóstico (crema): conclusiones en bloques de color
+   -------------------------------------------------------------------------- */
+.diagnosis__question {
+  color: var(--rojo);
+}
+
+.diagnosis__list li {
+  padding: clamp(1.25rem, 1rem + 1.4vw, 2.25rem);
+  border-top: 0;
+  border-radius: var(--radio-l);
+  color: var(--blanco);
+}
+
+.diagnosis__list li:nth-child(1) {
+  background: var(--rojo);
+  border-radius: var(--radio-l) var(--radio-l) var(--radio-l) 3.5rem;
+}
+
+.diagnosis__list li:nth-child(2) {
+  background: var(--verde);
+  border-radius: var(--radio-l) 3.5rem var(--radio-l) var(--radio-l);
+}
+
+.diagnosis__list li:nth-child(3) {
+  background: var(--cuero);
+  border-radius: 3.5rem var(--radio-l) var(--radio-l) var(--radio-l);
+}
+
+.diagnosis__list li:nth-child(4) {
+  background: var(--blanco);
+  color: var(--tinta);
+  border-radius: var(--radio-l) var(--radio-l) 3.5rem var(--radio-l);
+}
+
+.diagnosis__list li .diagnosis__lead {
+  color: inherit;
+  font-size: clamp(1.3rem, 1rem + 1.1vw, 2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.diagnosis__list li:nth-child(4) .diagnosis__lead {
+  color: var(--rojo);
+}
+
+.diagnosis__list li p:not(.diagnosis__lead) {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Objetivos (verde): cifras en discos crema
+   -------------------------------------------------------------------------- */
+.objectives__grid {
+  gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+}
+
+.goal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  padding-top: 0;
+  border-top: 0;
+}
+
+.goal .tag {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.goal__value {
+  display: grid;
+  place-items: center;
+  width: clamp(9rem, 6rem + 11vw, 17rem);
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--rojo);
+  font-size: clamp(3rem, 1.8rem + 4.6vw, 6.8rem);
+}
+
+.goal__text {
+  color: var(--blanco);
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.25rem);
+}
+
+.jtbd {
+  background: var(--blanco);
+  color: var(--verde);
+  border-radius: var(--radio-l) var(--radio-l) var(--radio-l) 5rem;
+}
+
+.jtbd .tag {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.objectives .meters__label,
+.objectives .meters__values,
+.objectives .meters__values strong {
+  color: var(--blanco);
+}
+
+.objectives .meters__meta strong {
+  color: #ffd2c9;
+}
+
+.objectives .meters__track {
+  background: rgba(255, 246, 238, 0.16);
+}
+
+.objectives .meters__from {
+  background: var(--cuero-2);
+}
+
+.objectives .meters__to {
+  background: var(--blanco);
+}
+
+.objectives .product {
+  border-color: rgba(255, 246, 238, 0.4);
+}
+
+.objectives .product__name,
+.objectives .product__name span,
+.objectives .product__facts strong {
+  color: var(--blanco);
+}
+
+.objectives .product__facts span {
+  color: rgba(255, 246, 238, 0.8);
+}
+
+.objectives .product__benefits dt {
+  background: var(--rojo);
+}
+
+.objectives .product__benefits dd {
+  color: var(--tinta);
+}
+
+.objectives .product__pack {
+  filter: drop-shadow(0 34px 30px rgba(0, 0, 0, 0.35));
+}
+
+/* --------------------------------------------------------------------------
+   Público (crema): el cambio con recortes
+   -------------------------------------------------------------------------- */
+.cluster:nth-child(2) {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.cluster:nth-child(3) {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.cluster:nth-child(2) .cluster__name,
+.cluster:nth-child(3) .cluster__name {
+  color: var(--blanco);
+}
+
+.cluster:nth-child(2) .cluster__range,
+.cluster:nth-child(3) .cluster__range {
+  background: var(--blanco);
+  color: var(--verde);
+}
+
+.cluster:nth-child(2) .cluster__aim,
+.cluster:nth-child(3) .cluster__aim {
+  background: var(--cuero-2);
+}
+
+.cluster {
+  border-radius: var(--radio-l) var(--radio-l) var(--radio-l) 3rem;
+}
+
+.shift {
+  overflow: hidden;
+  border-radius: var(--radio-l);
+}
+
+.shift__body .shift__row {
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+}
+
+.shift__body .shift__row dt {
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.8rem);
+}
+
+.shift__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+}
+
+.shift__set {
+  position: relative;
+  aspect-ratio: 666 / 592;
+}
+
+.shift__disc {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--kraft);
+  transform: translateX(-50%);
+  transition: background-color 450ms var(--ease);
+}
+
+.shift--despues .shift__disc {
+  background: var(--blanco);
+}
+
+.shift__set img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms var(--ease),
+    transform 600ms var(--ease);
+}
+
+.shift__set img.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Insight (cuero): el sillón vacío sobre un disco rojo
+   -------------------------------------------------------------------------- */
+.insight__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+}
+
+.insight__set {
+  position: relative;
+  aspect-ratio: 666 / 592;
+}
+
+.insight__disc {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--rojo);
+  transform: translateX(-50%);
+}
+
+.insight__set img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 20px rgba(0, 0, 0, 0.45));
+}
+
+.insight__line {
+  font-size: clamp(2rem, 0.8rem + 4.2vw, 5.2rem);
+}
+
+/* --------------------------------------------------------------------------
+   Concepto (rojo)
+   -------------------------------------------------------------------------- */
+.concept__name {
+  position: relative;
+}
+
+.concept__origin {
+  color: rgba(255, 246, 238, 0.85);
+}
+
+.concept__big {
+  position: relative;
+  z-index: 1;
+  color: var(--blanco);
+}
+
+.concept__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem clamp(1rem, 3vw, 3rem);
+}
+
+.concept__pack {
+  flex: none;
+  width: clamp(5.5rem, 3rem + 8vw, 12rem);
+  height: auto;
+  filter: drop-shadow(0 26px 24px rgba(40, 6, 6, 0.5));
+  transform: rotate(12deg);
+}
+
+.concept .concept__cols {
+  color: var(--blanco);
+}
+
+.concept .firma {
+  border-color: rgba(255, 246, 238, 0.4);
+}
+
+.concept .firma__line {
+  display: inline-block;
+  padding: 0.35em 0.6em 0.3em;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--rojo);
+  font-size: clamp(1.4rem, 0.6rem + 3.4vw, 4.4rem);
+}
+
+.concept .firma__note {
+  color: rgba(255, 246, 238, 0.8);
+}
+
+.concept .reasons__intro p:not(.tag) {
+  color: var(--blanco);
+}
+
+.concept .reasons__list li {
+  padding: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+  border-top: 0;
+  border-radius: var(--radio-l) var(--radio-l) var(--radio-l) 2.5rem;
+  background: var(--blanco);
+}
+
+.concept .reasons__list p {
+  color: var(--tinta-2);
+}
+
+.concept .tone {
+  border-color: rgba(255, 246, 238, 0.4);
+}
+
+.concept .tone__text,
+.concept .tone__donts li,
+.concept .register__name,
+.concept .register__link {
+  color: var(--blanco);
+}
+
+.concept .tone__donts li::before {
+  background: var(--blanco);
+}
+
+.concept .register > p,
+.concept .register__copy p {
+  color: rgba(255, 246, 238, 0.85);
+}
+
+.launch {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+}
+
+.launch__side {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Agustina dentro de un arco verde: el corte del cuadro coincide con la base del arco */
+.launch__cut {
+  position: relative;
+  display: grid;
+  align-items: end;
+  margin-top: 2.5rem;
+}
+
+.launch__disc {
+  position: absolute;
+  inset: 18% 6% 0;
+  border-radius: 999px 999px var(--radio-m) var(--radio-m);
+  background: var(--verde);
+}
+
+.launch__cut img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.script {
+  max-height: 18rem;
+}
+
+/* --------------------------------------------------------------------------
+   Buzón (crema)
+   -------------------------------------------------------------------------- */
+.mailbox__figures figure:first-child .zoomable img {
+  border-radius: 999px 999px var(--radio-m) var(--radio-m);
+}
+
+.mailbox .numbers li {
+  padding: 1.1rem 1.2rem 1.3rem;
+  border-top: 0;
+  border-radius: var(--radio-l);
+  background: var(--blanco);
+}
+
+.mailbox .numbers li:nth-child(2) {
+  background: var(--verde);
+}
+
+.mailbox .numbers li:nth-child(3) {
+  background: var(--rojo);
+}
+
+.mailbox .numbers li:nth-child(4) {
+  background: var(--cuero);
+}
+
+.mailbox .numbers li:not(:first-child) strong,
+.mailbox .numbers li:not(:first-child) .numbers__label,
+.mailbox .numbers li:not(:first-child) .numbers__sub {
+  color: var(--blanco);
+}
+
+/* --------------------------------------------------------------------------
+   Key visual (verde)
+   -------------------------------------------------------------------------- */
+.keyvisual .kv__list li {
+  border-color: rgba(255, 246, 238, 0.3);
+}
+
+.keyvisual .kv__list button,
+.keyvisual .kv__sharp {
+  color: var(--blanco);
+}
+
+.keyvisual .kv__list p {
+  color: rgba(255, 246, 238, 0.85);
+}
+
+.keyvisual .kv__n {
+  background: var(--blanco);
+  color: var(--verde);
+}
+
+.keyvisual .kv__list li.is-on .kv__n {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.keyvisual .kv__sharp {
+  border-color: rgba(255, 246, 238, 0.4);
+}
+
+.keyvisual .kv__spot[aria-pressed='true'] {
+  background: var(--cuero-2);
+}
+
+/* La serie gráfica, como afiches apoyados */
+.series__list li:nth-child(odd) .zoomable {
+  transform: rotate(-1.6deg);
+}
+
+.series__list li:nth-child(even) .zoomable {
+  transform: rotate(1.4deg) translateY(10px);
+}
+
+.series__list .zoomable {
+  transition: transform 300ms var(--ease);
+}
+
+.series__list .zoomable:hover,
+.series__list .zoomable:focus-visible {
+  transform: none;
+}
+
+.series__list .zoomable img {
+  border: 6px solid var(--blanco);
+  box-shadow: 0 22px 34px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Testimoniales (rojo): cada pareja en su sillón
+   -------------------------------------------------------------------------- */
+.stories__tabs {
+  gap: clamp(0.75rem, 0.5rem + 1.5vw, 2rem);
+  border-color: rgba(255, 246, 238, 0.4);
+}
+
+.stories__tabs button {
+  justify-items: center;
+  color: rgba(255, 246, 238, 0.75);
+  text-align: center;
+}
+
+.stories__tabs button[aria-selected='true'] {
+  border-color: var(--blanco);
+  color: var(--blanco);
+}
+
+.stories__tabs button:hover {
+  color: var(--blanco);
+}
+
+.stories__piece {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.stories__set {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 666 / 592;
+  margin-bottom: 0.75rem;
+}
+
+.stories__disc {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 246, 238, 0.14);
+  transform: translateX(-50%);
+  transition: background-color 300ms var(--ease);
+}
+
+.stories__tabs button[aria-selected='true'] .stories__disc {
+  background: var(--blanco);
+}
+
+.stories__set img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: saturate(0.6);
+  opacity: 0.8;
+  transition:
+    transform 400ms var(--ease),
+    opacity 300ms,
+    filter 300ms;
+}
+
+.stories__tabs button[aria-selected='true'] .stories__set img,
+.stories__tabs button:hover .stories__set img {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-6px);
+}
+
+.testimonials .story__who {
+  color: var(--blanco);
+  opacity: 0.8;
+}
+
+.testimonials .story__question {
+  color: var(--blanco);
+}
+
+.testimonials .story__answer {
+  color: rgba(255, 246, 238, 0.85);
+}
+
+.letter__end {
+  color: var(--tinta-2);
+}
+
+/* --------------------------------------------------------------------------
+   Piezas (crema): como láminas apoyadas
+   -------------------------------------------------------------------------- */
+.pieces__grid > li:nth-child(3n + 1) .tile__media {
+  transform: rotate(-0.9deg);
+}
+
+.pieces__grid > li:nth-child(3n + 2) .tile__media {
+  transform: rotate(0.7deg);
+}
+
+.pieces__grid > li:nth-child(3n) .tile__media {
+  transform: rotate(-0.4deg);
+}
+
+.tile__media {
+  border: 5px solid var(--blanco);
+  border-radius: 6px;
+  box-shadow: 0 18px 30px -18px rgba(58, 34, 25, 0.55);
+  transition: transform 300ms var(--ease);
+}
+
+.tile__button:hover .tile__media,
+.tile__button:focus-visible .tile__media {
+  transform: none;
+}
+
+.tile__n {
+  justify-self: start;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.pieces__group-name {
+  display: inline-flex;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cuero);
+  color: var(--blanco);
+}
+
+/* --------------------------------------------------------------------------
+   Medios (verde)
+   -------------------------------------------------------------------------- */
+.media .media__goal-text,
+.media .channel__name,
+.media .channel__why,
+.media .channel__actions,
+.media .channel__facts,
+.media .funnel__goal,
+.media .funnel li,
+.media .audiences,
+.media .moments,
+.media .discarded ul,
+.media .discarded strong {
+  color: var(--blanco);
+}
+
+.media .media__result {
+  color: var(--tinta);
+}
+
+.media .systems li {
+  border-radius: var(--radio-l) var(--radio-l) var(--radio-l) 2rem;
+}
+
+.media .channels__tabs {
+  border-color: rgba(255, 246, 238, 0.35);
+}
+
+.media .channels__tabs button {
+  border-color: rgba(255, 246, 238, 0.2);
+  color: rgba(255, 246, 238, 0.72);
+}
+
+.media .channels__tabs button[aria-selected='true'],
+.media .channels__tabs button:hover {
+  color: var(--blanco);
+}
+
+.media .channels__tabs button[aria-selected='true']::before {
+  background: var(--blanco);
+}
+
+.media .channel__actions li::before {
+  background: var(--blanco);
+}
+
+.media .channel__facts {
+  border-color: rgba(255, 246, 238, 0.4);
+}
+
+.media .channel__facts dt,
+.media .funnel__key,
+.media .moments__when {
+  color: #bfe8df;
+}
+
+.media .audiences li,
+.media .moments li {
+  border-color: rgba(255, 246, 238, 0.25);
+}
+
+.media .audiences li p,
+.media .audiences__who,
+.media .moments li p {
+  color: rgba(255, 246, 238, 0.8);
+}
+
+.media .audiences__size {
+  color: var(--blanco);
+}
+
+.media .funnel li:nth-child(4) .funnel__stage {
+  background: var(--blanco);
+  color: var(--verde);
+}
+
+.media .funnel__stage {
+  border-radius: 999px;
+}
+
+.media .discarded ul {
+  color: rgba(255, 246, 238, 0.78);
+}
+
+/* --------------------------------------------------------------------------
+   Calendario (kraft) y presupuesto (crema)
+   -------------------------------------------------------------------------- */
+.calendar .roadmap__list li {
+  border-color: var(--cuero);
+}
+
+.calendar .roadmap__list li.is-key {
+  border-color: var(--rojo);
+}
+
+.payback li:nth-child(1) strong {
+  color: var(--rojo);
+}
+
+.payback li:nth-child(2) strong {
+  color: var(--verde);
+}
+
+.payback li:nth-child(3) strong {
+  color: var(--cuero);
+}
+
+/* --------------------------------------------------------------------------
+   Cierre (rojo): la deuda saldada
+   -------------------------------------------------------------------------- */
+.closing__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+.closing__title {
+  font-size: clamp(2.3rem, 0.6rem + 6.4vw, 8rem);
+}
+
+.closing__set {
+  position: relative;
+  aspect-ratio: 666 / 592;
+  margin-top: 3rem;
+}
+
+.closing__disc {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blanco);
+  transform: translateX(-50%);
+}
+
+.closing__set img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 20px rgba(40, 6, 6, 0.5));
+}
+
+/* --------------------------------------------------------------------------
+   Pie
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+  background: var(--cuero-2);
+  color: rgba(255, 246, 238, 0.82);
+  font-size: 0.88rem;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+}
+
+.site-footer__main {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.site-footer__title {
+  color: var(--blanco);
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.site-footer__title span {
+  color: #bfe8df;
+}
+
+.site-footer a {
+  color: var(--blanco);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.site-footer__links a,
+.site-footer__links button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(255, 246, 238, 0.35);
+  border-radius: 999px;
+  background: none;
+  color: var(--blanco);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-footer__credits {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Ficha de las autoras
+   -------------------------------------------------------------------------- */
+.authors {
+  width: min(92vw, 52rem);
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-l);
+  background: var(--crema);
+  color: var(--tinta);
+  box-shadow: var(--sombra-alta);
+}
+
+.authors::backdrop {
+  background: rgba(36, 20, 15, 0.6);
+}
+
+.authors__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.authors__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.authors__image img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  background: var(--rojo);
+}
+
+.authors__copy {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.authors__title {
+  color: var(--rojo);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.authors__copy ul {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.authors__copy li {
+  display: grid;
+}
+
+.authors__intro,
+.authors__copy li span {
+  color: var(--tinta-2);
+  font-size: 0.92rem;
+}
+
+.authors__contact a {
+  color: var(--rojo);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Pantallas medianas y chicas
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .shift__body,
+  .insight__grid,
+  .closing__hero,
+  .site-footer__grid,
+  .authors__body {
+    grid-template-columns: 1fr;
+  }
+
+  .shift__set,
+  .insight__set,
+  .closing__set {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+  }
+
+  .goal {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .launch {
+    grid-template-columns: 1fr;
+  }
+
+  .launch__cut {
+    width: min(100%, 22rem);
+  }
+
+  .authors__image {
+    width: 10rem;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .stories__tabs strong {
+    font-size: 0.95rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__word > span,
+  .hero__triad {
+    animation: none;
+  }
+
+  .hero__cut,
+  .shift__set img,
+  .stories__set img,
+  .series__list .zoomable,
+  .tile__media {
+    transition: none;
+  }
+}

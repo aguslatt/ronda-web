@@ -5,6 +5,7 @@ import { loadFonts } from './fonts'
 import './styles/global.css'
 import './styles/widgets.css'
 import './styles/brief.css'
+import './styles/fields.css'
 
 /*
  * La entrada espera a que Montserrat esté cargada, para que los titulares no se

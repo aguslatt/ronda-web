@@ -15,7 +15,7 @@ export function Investment() {
   let offset = 0
 
   return (
-    <section id={inv.id} className="lamina investment" aria-labelledby={`${inv.id}-titulo`}>
+    <section id={inv.id} className="lamina lamina--crema investment" aria-labelledby={`${inv.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={inv.refs} chapter={chapters.media} title={inv.title} titleId={`${inv.id}-titulo`} />
 

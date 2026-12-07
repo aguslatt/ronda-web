@@ -23,7 +23,7 @@ export function Media() {
   }
 
   return (
-    <section id={m.id} className="lamina media" aria-labelledby={`${m.id}-titulo`}>
+    <section id={m.id} className="lamina lamina--verde media" aria-labelledby={`${m.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={m.refs} chapter={chapters.media} title={m.title} titleId={`${m.id}-titulo`} />
 

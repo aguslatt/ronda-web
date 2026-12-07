@@ -105,7 +105,7 @@ function Flowchart() {
 
 export function Calendar() {
   return (
-    <section id={c.id} className="lamina calendar" aria-labelledby={`${c.id}-titulo`}>
+    <section id={c.id} className="lamina lamina--kraft calendar" aria-labelledby={`${c.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={c.refs} chapter={chapters.media} title={c.title} titleId={`${c.id}-titulo`} />
         <p className="lamina__lede">{c.text}</p>

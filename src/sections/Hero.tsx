@@ -34,22 +34,8 @@ export function Hero() {
   return (
     <section id="inicio" ref={ref} className="hero" aria-labelledby="hero-title" style={{ ['--steps' as string]: total }}>
       <div className="hero__stage">
-        <div className="hero__photos">
-          {hero.steps.map((item, index) => (
-            <Picture
-              key={item.image.name}
-              name={item.image.name}
-              alt={index === step ? item.image.alt : ''}
-              aria-hidden={index === step ? undefined : true}
-              sizes="(orientation: portrait) 190vw, 100vw"
-              priority={index < 2}
-              className={index === step ? 'is-on' : ''}
-            />
-          ))}
-        </div>
-
         <div className="hero__piece">
-          <Picture name={site.logo.name} alt={site.brand} sizes="140px" priority className="hero__logo" />
+          <Picture name={site.logoLight.name} alt={site.brand} sizes="140px" priority className="hero__logo" />
           <p className="hero__headline" key={step} aria-live="polite">
             {current.headline.split(' ').map((word, i) => (
               <Fragment key={i}>
@@ -65,6 +51,22 @@ export function Hero() {
             <strong>{current.triad[1]}</strong>
             <span>{current.triad[2]}</span>
           </p>
+        </div>
+
+        <div className="hero__set">
+          <span className="hero__disc" aria-hidden="true" />
+          <span className="hero__floor" aria-hidden="true" />
+          {hero.steps.map((item, index) => (
+            <Picture
+              key={item.image.name}
+              name={item.image.name}
+              alt={index === step ? item.image.alt : ''}
+              aria-hidden={index === step ? undefined : true}
+              sizes="(orientation: portrait) 92vw, 50vw"
+              priority
+              className={`hero__cut${index === step ? ' is-on' : ''}`}
+            />
+          ))}
         </div>
 
         <div className="hero__foot">

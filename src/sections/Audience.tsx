@@ -1,6 +1,7 @@
 import { useId, useState, type KeyboardEvent } from 'react'
 import { audience as a, chapters } from '../content'
 import { SectionHead } from '../components/SectionHead'
+import { Picture } from '../components/Picture'
 
 /** 6.3.5 a 6.3.9: público, clusters y el cambio que busca la comunicación (ahora / luego). */
 export function Audience() {
@@ -17,7 +18,7 @@ export function Audience() {
   }
 
   return (
-    <section id={a.id} className="lamina audience" aria-labelledby={`${a.id}-titulo`}>
+    <section id={a.id} className="lamina lamina--crema audience" aria-labelledby={`${a.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={a.refs} chapter={chapters.brief} title={a.title} titleId={`${a.id}-titulo`} />
 
@@ -63,14 +64,29 @@ export function Audience() {
               ))}
             </div>
           </div>
-          <dl id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${state}`} className="shift__rows" key={current.key}>
-            {current.rows.map((row) => (
-              <div key={row.verb} className="shift__row">
-                <dt>{row.verb}</dt>
-                <dd>{row.text}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="shift__body">
+            <dl id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${state}`} className="shift__rows" key={current.key}>
+              {current.rows.map((row) => (
+                <div key={row.verb} className="shift__row">
+                  <dt>{row.verb}</dt>
+                  <dd>{row.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <figure className="shift__set">
+              <span className="shift__disc" aria-hidden="true" />
+              {a.states.map((item, index) => (
+                <Picture
+                  key={item.key}
+                  name={item.image.name}
+                  alt={index === state ? item.image.alt : ''}
+                  aria-hidden={index === state ? undefined : true}
+                  sizes="(min-width: 900px) 34vw, 80vw"
+                  className={index === state ? 'is-on' : ''}
+                />
+              ))}
+            </figure>
+          </div>
         </div>
 
         <div className="action">

@@ -25,7 +25,7 @@ export function Mailbox() {
     })
 
   return (
-    <section id={m.id} className="lamina mailbox" aria-labelledby={`${m.id}-titulo`}>
+    <section id={m.id} className="lamina lamina--crema mailbox" aria-labelledby={`${m.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={m.refs} chapter={chapters.creative} title={m.title} titleId={`${m.id}-titulo`} />
         <p className="lamina__lede">{m.text}</p>

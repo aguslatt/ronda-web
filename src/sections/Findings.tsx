@@ -6,7 +6,7 @@ import { GuessGame } from '../interactive/GuessGame'
 /** 6.1 Diagnóstico: la pregunta de la investigación, los datos y las cuatro conclusiones. */
 export function Findings() {
   return (
-    <section id={f.id} className="lamina diagnosis" aria-labelledby={`${f.id}-titulo`}>
+    <section id={f.id} className="lamina lamina--crema diagnosis" aria-labelledby={`${f.id}-titulo`}>
       <div className="wrap">
         <SectionHead refs={f.refs} chapter={chapters.brief} title={f.title} titleId={`${f.id}-titulo`} />
         <p className="diagnosis__question">{f.question}</p>
