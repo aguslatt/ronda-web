@@ -71,6 +71,7 @@
   letter-spacing: 0.07em;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color var(--t-fast);
 }
 
@@ -173,7 +174,7 @@
   transform-origin: left;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .site-header__present-label {
     display: none;
   }
@@ -185,7 +186,7 @@
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1100px) {
   .site-header__toggle {
     display: grid;
   }
