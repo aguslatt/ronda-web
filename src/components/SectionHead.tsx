@@ -1,38 +1,32 @@
 import type { ReactNode } from 'react'
-import './SectionHead.css'
 
 interface SectionHeadProps {
   number: string
   eyebrow: string
   title: ReactNode
   titleId: string
+  text?: ReactNode
+  center?: boolean
   className?: string
 }
 
-/** Cabecera de sección: número y capítulo en una etiqueta breve, luego el titular. */
-export function SectionHead({ number, eyebrow, title, titleId, className = '' }: SectionHeadProps) {
+/** Cabecera de sección: número y etiqueta en verde, titular en rojo y bajada. */
+export function SectionHead({ number, eyebrow, title, titleId, text, center = false, className = '' }: SectionHeadProps) {
   return (
-    <div className={`section-head ${className}`}>
-      <p className="eyebrow" data-reveal="rise">
-        <span className="eyebrow__number">{number}</span>
+    <header className={`section-head${center ? ' section-head--center' : ''} ${className}`}>
+      <p className="kicker" data-reveal="fade">
+        <span className="kicker__number">{number}</span>
+        <span aria-hidden="true">·</span>
         {eyebrow}
       </p>
-      <h2 id={titleId} className="section-head__title" data-reveal="title">
+      <h2 id={titleId} className="titulo" data-reveal>
         {title}
       </h2>
-    </div>
-  )
-}
-
-/** Resalta un fragmento del título con color de acento. */
-export function withAccent(text: string, accent: string): ReactNode {
-  const start = text.indexOf(accent)
-  if (start < 0) return text
-  return (
-    <>
-      {text.slice(0, start)}
-      <span className="accent">{accent}</span>
-      {text.slice(start + accent.length)}
-    </>
+      {text && (
+        <p className="bajada" data-reveal data-delay="1">
+          {text}
+        </p>
+      )}
+    </header>
   )
 }

@@ -1,56 +1,70 @@
 import { audience as a } from '../content'
 import { SectionHead } from '../components/SectionHead'
-import { Picture } from '../components/Picture'
-import { Chapter } from '../components/Chapter'
-import './Audience.css'
+import { Refs } from '../components/Refs'
+import { CountUp } from '../interactive/CountUp'
 
-/** El público: la mesa vista desde abajo, con sus lugares libres; los datos en una hoja. */
 export function Audience() {
-  const { min, max, focusMax } = a.range
-  const focusWidth = ((focusMax - min) / (max - min)) * 100
-
   return (
-    <Chapter id={a.id} shot="publico" layout="right" className="audience" labelledBy={`${a.id}-title`}>
-      <SectionHead number={a.number} eyebrow={a.eyebrow} title={a.title} titleId={`${a.id}-title`} />
-      <p className="chapter-lede">{a.text}</p>
+    <section id={a.id} className="section audience" aria-labelledby={`${a.id}-titulo`}>
+      <div className="wrap">
+        <SectionHead number={a.number} eyebrow={a.eyebrow} title={a.title} titleId={`${a.id}-titulo`} text={a.text} />
 
-      <div className="audience__sheet sheet">
-        <div className="ages" aria-hidden="true">
-          <span className="ages__track">
-            <span className="ages__focus" style={{ width: `${focusWidth}%` }} />
-          </span>
-          <span className="ages__num" style={{ left: 0 }}>
-            {min}
-          </span>
-          <span className="ages__num" style={{ left: `${focusWidth}%` }}>
-            {focusMax}
-          </span>
-          <span className="ages__num" style={{ left: '100%' }}>
-            {max}
-          </span>
-        </div>
-        <p className="audience__focus">{a.focus}</p>
-        <ul className="clusters">
-          {a.clusters.map((cluster) => (
-            <li key={cluster.name} className="cluster">
-              <span className="cluster__range">{cluster.range} años</span>
-              <span className="cluster__name">“{cluster.name}”</span>
-              <span className="cluster__aim">{cluster.aim}</span>
+        <ul className="figures">
+          {a.figures.map((figure, index) => (
+            <li key={figure.value} data-reveal data-delay={String(index)}>
+              <strong>
+                <CountUp value={figure.value} />
+              </strong>
+              <p>{figure.label}</p>
             </li>
           ))}
         </ul>
-        <ol className="moments" aria-label="Escenas del público">
-          {a.scenes.map((scene) => (
-            <li key={scene.title} className="moment">
-              <Picture className="moment__photo" name={scene.image.name} alt={scene.image.alt} sizes="(min-width: 900px) 12vw, 22vw" />
-              <div>
-                <h3 className="moment__title">{scene.title}</h3>
-                <p className="moment__text">{scene.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+
+        <div className="audience__grid">
+          <div className="audience__block card" data-reveal>
+            <h3 className="subtitulo">{a.clustersTitle}</h3>
+            <ul className="clusters">
+              {a.clusters.map((cluster) => (
+                <li key={cluster.range}>
+                  <span className="clusters__range">{cluster.range}</span>
+                  <strong>{cluster.name}</strong>
+                  <span className="clusters__aim">{cluster.aim}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="audience__block card" data-reveal data-delay="1">
+            <h3 className="subtitulo">{a.audiencesTitle}</h3>
+            <ul className="audiences">
+              {a.audiences.map((item, index) => (
+                <li key={item.name} className={index === 0 ? 'is-main' : ''}>
+                  <span className="audiences__who">{item.who}</span>
+                  <strong>{item.name}</strong>
+                  <p>{item.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="moments">
+          <h3 className="subtitulo" data-reveal>
+            {a.momentsTitle}
+          </h3>
+          <ol className="moments__list">
+            {a.moments.map((moment, index) => (
+              <li key={moment.name} data-reveal data-delay={String(index)}>
+                <span className="label">{moment.when}</span>
+                <strong>{moment.name}</strong>
+                <p>{moment.text}</p>
+                <p className="moments__media">{moment.media}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <Refs refs={a.refs} />
       </div>
-    </Chapter>
+    </section>
   )
 }

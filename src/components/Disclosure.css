@@ -4,8 +4,8 @@
 }
 
 .tone-dark .disclosure {
-  border-top-color: var(--linea-clara);
-  border-bottom-color: var(--linea-clara);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  border-bottom-color: rgba(255, 255, 255, 0.22);
 }
 
 .disclosure__summary {
@@ -67,12 +67,12 @@
 }
 
 .disclosure__summary:hover .disclosure__icon {
-  background: var(--verde-medio);
+  background: var(--verde-2);
   transform: scale(1.06);
 }
 
 .tone-dark .disclosure__summary:hover .disclosure__icon {
-  background: var(--lima);
+  background: var(--verde);
 }
 
 .disclosure__body {
@@ -95,7 +95,7 @@
 }
 
 .tone-dark .disclosure__body li::marker {
-  color: var(--lima);
+  color: var(--verde);
 }
 
 @keyframes disclosure-in {

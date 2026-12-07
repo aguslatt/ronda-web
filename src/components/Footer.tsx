@@ -1,60 +1,46 @@
-import { closing, contact, credits } from '../content'
-import { ThesisLinks } from './ThesisRef'
-import './Footer.css'
+import { contact, credits, site } from '../content'
+import { openAuthors } from './authorsBus'
+import { openPresentation } from '../presentation/bus'
 
 export function Footer() {
-  const { academic } = credits
+  const a = credits.academic
   return (
-    <footer className="site-footer tone-dark" data-surface="verde">
-      <div className="site-footer__grid">
-        <div className="site-footer__credit">
-          <p className="site-footer__brand">Ronda / Romance</p>
-          <ul className="site-footer__authors">
-            {closing.team.map((member) => (
-              <li key={member.name}>
-                <strong>{member.name}</strong>
-                <span>{member.role}</span>
-              </li>
-            ))}
-          </ul>
-          <p>
-            {academic.program}
-            <br />
-            {academic.university}
-            <br />
-            {academic.year}
+    <footer className="site-footer">
+      <div className="wrap site-footer__grid">
+        <div className="site-footer__main">
+          <p className="site-footer__title">
+            {site.campaign}. <span>{site.label}</span>
           </p>
           <p>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            {a.authors.join(' y ')} · {a.program} · {a.university} · {a.year}
           </p>
-          <ThesisLinks />
+          <p>
+            {contact.label}: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </p>
+          <div className="site-footer__links">
+            <a href={site.landingUrl} target="_blank" rel="noopener">
+              {site.landingLabel}
+            </a>
+            <button type="button" onClick={() => openAuthors()}>
+              Las autoras
+            </button>
+            <button type="button" onClick={() => openPresentation()}>
+              Modo presentación
+            </button>
+            <a href="#inicio">Volver arriba</a>
+          </div>
         </div>
-        <div className="site-footer__notes">
+        <div className="site-footer__credits">
           <p>{credits.disclaimer}</p>
           <p>
             {credits.brandAssets}{' '}
-            <a href={credits.brandUrl} target="_blank" rel="noopener noreferrer">
-              Sitio oficial de Romance
-              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            <a href={credits.brandUrl} target="_blank" rel="noopener">
+              Sitio de Romance
             </a>
             .
           </p>
-          <p>{credits.scene}</p>
+          <p>{credits.photos}</p>
           <p>{credits.media}</p>
-          <p>{credits.yerba}</p>
-          <p>
-            Fotografías de contexto con licencias de uso libre:{' '}
-            {credits.photos.map((photo, index) => (
-              <span key={photo.url}>
-                <a href={photo.url} target="_blank" rel="noopener noreferrer">
-                  {photo.author}
-                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
-                </a>{' '}
-                ({photo.source})
-                {index < credits.photos.length - 2 ? ', ' : index === credits.photos.length - 2 ? ' y ' : '.'}
-              </span>
-            ))}
-          </p>
           <p>{credits.type}</p>
         </div>
       </div>

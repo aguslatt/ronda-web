@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Proyecto Ronda · Propuesta estratégica para Yerba Mate Romance",
+  "description": "El mate que te debo · Brief digital de la campaña integral para Yerba Mate Romance",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -12,13 +12,11 @@
   },
   "dependencies": {
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "three": "^0.186.0"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
-    "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "^5.0.0",
     "sharp": "^0.34.0",
     "typescript": "~5.8.0",

@@ -3,7 +3,7 @@ import { assistant as copy, contact } from '../content'
 import { ask, byId, suggestions, source, type KbAnswer, type Reply } from '../assistant/match'
 import { onOpenAssistant } from '../assistant/bus'
 import { Picture } from './Picture'
-import { PageRefs } from './ThesisRef'
+import { Refs } from './Refs'
 import './Assistant.css'
 
 type Message = { id: number; from: 'user'; text: string } | { id: number; from: 'ronda'; reply: Reply }
@@ -19,9 +19,9 @@ function Avatar({ size }: { size: 'sm' | 'lg' }) {
 
 function Pages({ item }: { item: KbAnswer }) {
   return (
-    <p className="assistant__source">
-      <PageRefs prefix={copy.pagesLabel} pages={item.pages} /> · {source.label}
-    </p>
+    <div className="assistant__source">
+      <Refs prefix={copy.refsLabel} refs={item.refs} />
+    </div>
   )
 }
 
@@ -78,7 +78,7 @@ export function Assistant() {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
     const selectors =
-      '.closing__signature, .site-footer, .budget-panel, .legend-list, .table-card, .timeline, .channel-cards, .stage__bar, .faq__ask, .explore__panel, .explore__foot, .total, .sheet, .channels, .opening__actions'
+      '.hero__meter, .hero__actions, .closing, .site-footer, .budget, .flow, .channel, .faq__ask, .explorer, .story, .idea__foot'
     let observer: IntersectionObserver | null = null
     const visible = new Set<Element>()
     const setup = () => {

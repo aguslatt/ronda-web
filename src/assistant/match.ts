@@ -10,7 +10,7 @@ export interface KbAnswer {
   id: string
   question: string
   answer: string
-  pages: (number | string)[]
+  refs: string[]
   keywords: string[]
   topic: string
 }
