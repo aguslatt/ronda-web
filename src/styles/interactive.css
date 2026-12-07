@@ -76,7 +76,8 @@ input[type='range']:active::-webkit-slider-thumb {
   right: 0;
   bottom: 0;
   left: 0;
-  height: 58%;
+  /* El sillón ocupa lo que deja el texto: más chico en pantallas bajas */
+  height: min(62%, max(13rem, calc(100svh - 27rem)));
   aspect-ratio: auto;
   border-radius: 0;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
@@ -163,6 +164,7 @@ input[type='range']:active::-webkit-slider-thumb {
 .hero .hero__triad {
   margin: clamp(0.9rem, 2svh, 1.5rem) auto 0;
   animation: none;
+  text-shadow: 0 0 14px rgba(232, 222, 214, 0.95), 0 0 4px rgba(232, 222, 214, 0.9);
 }
 
 .hero__intro {
@@ -281,10 +283,6 @@ input[type='range']:active::-webkit-slider-thumb {
 }
 
 @media (max-height: 700px) and (min-width: 761px) {
-  .hero .hero__photos {
-    height: 52%;
-  }
-
   .hero .hero__title--main {
     font-size: clamp(2.4rem, 1rem + 4.4vw, 4.6rem);
   }
