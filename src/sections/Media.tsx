@@ -1,136 +1,186 @@
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { media as m } from '../content'
+import { useId, useState, type KeyboardEvent } from 'react'
+import { chapters, media as m } from '../content'
 import { SectionHead } from '../components/SectionHead'
-import { Disclosure } from '../components/Disclosure'
 import { Picture } from '../components/Picture'
-import { Refs } from '../components/Refs'
-import { Week } from '../interactive/Week'
+import { VideoPlayer } from '../components/VideoPlayer'
+import { CountUp } from '../interactive/CountUp'
+import { openViewer } from '../viewer/bus'
 
-function Funnel() {
-  return (
-    <div className="funnel">
-      <h3 className="subtitulo" data-reveal>
-        {m.funnelTitle}
-      </h3>
-      <ol className="funnel__list">
-        {m.funnel.map((step, index) => (
-          <li key={step.stage} className="funnel__step" style={{ '--i': index } as CSSProperties} data-reveal data-delay={String(index)}>
-            <span className="funnel__stage">{step.stage}</span>
-            <div className="funnel__body">
-              <strong>{step.goal}</strong>
-              <p>
-                <span className="label">Soportes</span> {step.supports}
-              </p>
-              <p>
-                <span className="label">KPI</span> {step.kpi}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  )
-}
-
-function Channels() {
+/** 8.2 a 8.4: objetivos de medios, audiencias, embudo y el racional de cada medio con su pieza. */
+export function Media() {
   const [active, setActive] = useState(0)
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const base = useId()
+  const id = useId()
   const channel = m.channels[active]
+  const viewerItems = m.channels.map((item) => ({ kicker: m.channelsLabel, title: item.name, media: item.media }))
 
   const onKey = (event: KeyboardEvent) => {
     const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
-    let next = active
-    if (event.key in keys) next = (active + keys[event.key] + m.channels.length) % m.channels.length
-    else if (event.key === 'Home') next = 0
-    else if (event.key === 'End') next = m.channels.length - 1
-    else return
+    if (!(event.key in keys)) return
     event.preventDefault()
+    const next = (active + keys[event.key] + m.channels.length) % m.channels.length
     setActive(next)
-    tabs.current[next]?.focus()
+    document.getElementById(`${id}-tab-${next}`)?.focus()
   }
 
   return (
-    <div className="channels">
-      <div className="channels__head" data-reveal>
-        <h3 className="subtitulo">{m.channelsTitle}</h3>
-        <p>{m.channelsIntro}</p>
-      </div>
-      <div className="channels__grid">
-        <div className="channels__tabs" role="tablist" aria-orientation="vertical" aria-label={m.channelsTitle} onKeyDown={onKey}>
-          {m.channels.map((item, index) => (
-            <button
-              key={item.key}
-              ref={(element) => {
-                tabs.current[index] = element
-              }}
-              id={`${base}-tab-${index}`}
-              type="button"
-              role="tab"
-              aria-selected={index === active}
-              aria-controls={`${base}-panel`}
-              tabIndex={index === active ? 0 : -1}
-              onClick={() => setActive(index)}
-            >
-              <strong>{item.name}</strong>
-              <span>{item.role}</span>
-            </button>
-          ))}
-        </div>
-        <article id={`${base}-panel`} className="channel card" role="tabpanel" aria-labelledby={`${base}-tab-${active}`} key={channel.key}>
-          <header className="channel__head">
-            <span className="label">{channel.role}</span>
-            <h4 className="channel__name">{channel.name}</h4>
-            <p className="channel__lead">{channel.lead}</p>
-            {channel.key === 'streaming' && <Picture name="medio-luzu-tv" alt="Luzu TV" sizes="140px" className="channel__logo" />}
-          </header>
-          <div className="channel__block">
-            <p className="label">{m.labels.actions}</p>
-            <ul className="bullets">
-              {channel.actions.map((action) => (
-                <li key={action}>{action}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="channel__block">
-            <p className="label">{m.labels.why}</p>
-            <p>{channel.why}</p>
-          </div>
-          <dl className="channel__meta">
-            <div>
-              <dt className="label">{m.labels.value}</dt>
-              <dd>{channel.value}</dd>
-            </div>
-            <div>
-              <dt className="label">{m.labels.budget}</dt>
-              <dd>{channel.budget}</dd>
-            </div>
-          </dl>
-          <Refs refs={channel.refs} />
-        </article>
-      </div>
-    </div>
-  )
-}
-
-export function Media() {
-  return (
-    <section id={m.id} className="section section--papel media" aria-labelledby={`${m.id}-titulo`}>
+    <section id={m.id} className="lamina media" aria-labelledby={`${m.id}-titulo`}>
       <div className="wrap">
-        <SectionHead number={m.number} eyebrow={m.eyebrow} title={m.title} titleId={`${m.id}-titulo`} text={m.text} />
-        <Funnel />
-        <Week />
-        <Channels />
-        <Disclosure summary={m.discardedTitle}>
-          <ul className="discarded">
-            {m.discarded.map((item) => (
-              <li key={item.name}>
-                <strong>{item.name}.</strong> {item.reason}
+        <SectionHead refs={m.refs} chapter={chapters.media} title={m.title} titleId={`${m.id}-titulo`} />
+
+        <div className="media__goal">
+          <ul className="numbers numbers--three">
+            {m.goalNumbers.map((item) => (
+              <li key={item.label}>
+                <strong>
+                  <CountUp value={item.value} />
+                </strong>
+                <span className="numbers__label">{item.label}</span>
+                <span className="numbers__sub">{item.sub}</span>
               </li>
             ))}
           </ul>
-        </Disclosure>
-        <Refs refs={m.refs} />
+          <div className="media__goal-text">
+            <p>{m.goal}</p>
+            <p className="media__result">
+              <strong>{m.result.value}</strong> {m.result.text}
+            </p>
+          </div>
+        </div>
+
+        <div className="systems">
+          <p className="tag">{m.systemsLabel}</p>
+          <ul>
+            {m.systems.map((item) => (
+              <li key={item.name}>
+                <span className="systems__name">{item.name}</span>
+                <strong>{item.value}</strong>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="channels">
+          <p className="tag">{m.channelsLabel}</p>
+          <div className="channels__layout">
+            <div className="channels__tabs" role="tablist" aria-orientation="vertical" aria-label={m.channelsLabel} onKeyDown={onKey}>
+              {m.channels.map((item, index) => (
+                <button
+                  key={item.key}
+                  id={`${id}-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === active}
+                  aria-controls={`${id}-panel`}
+                  tabIndex={index === active ? 0 : -1}
+                  onClick={() => setActive(index)}
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
+
+            <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} className="channel" key={channel.key}>
+              <div className="channel__media">
+                {channel.media.map((item, index) =>
+                  item.kind === 'video' ? (
+                    <VideoPlayer key={item.video.src} video={item.video} />
+                  ) : (
+                    <figure key={item.image.name}>
+                      <button
+                        type="button"
+                        className="zoomable"
+                        onClick={() => openViewer({ items: viewerItems, index: active, media: index })}
+                        aria-label={`Ampliar: ${item.caption ?? item.image.alt}`}
+                      >
+                        <Picture name={item.image.name} alt={item.image.alt} sizes="(min-width: 1100px) 50vw, 100vw" />
+                      </button>
+                      {item.caption && <figcaption>{item.caption}</figcaption>}
+                    </figure>
+                  ),
+                )}
+              </div>
+              <div className="channel__body">
+                <h3 className="channel__name">{channel.name}</h3>
+                <p className="tag">{m.labels.why}</p>
+                <p className="channel__why">{channel.why}</p>
+                <p className="tag">{m.labels.actions}</p>
+                <ul className="channel__actions">
+                  {channel.actions.map((action) => (
+                    <li key={action}>{action}</li>
+                  ))}
+                </ul>
+                <dl className="channel__facts">
+                  <div>
+                    <dt>{m.labels.value}</dt>
+                    <dd>{channel.value}</dd>
+                  </div>
+                  <div>
+                    <dt>{m.labels.budget}</dt>
+                    <dd>{channel.budget}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="funnel">
+          <p className="tag">{m.funnelLabel}</p>
+          <ol>
+            {m.funnel.map((item, index) => (
+              <li key={item.stage} style={{ ['--k' as string]: index }}>
+                <span className="funnel__stage">{item.stage}</span>
+                <strong className="funnel__goal">{item.goal}</strong>
+                <p>
+                  <span className="funnel__key">Soportes</span> {item.supports}
+                </p>
+                <p>
+                  <span className="funnel__key">KPI</span> {item.kpi}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="media__people">
+          <div className="audiences">
+            <p className="tag">{m.audiencesLabel}</p>
+            <ul>
+              {m.audiences.map((item) => (
+                <li key={item.name}>
+                  <strong>{item.name}</strong>
+                  <span className="audiences__who">{item.who}</span>
+                  <span className="audiences__size">{item.size}</span>
+                  <p>{item.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="moments">
+            <p className="tag">{m.momentsLabel}</p>
+            <ul>
+              {m.moments.map((item) => (
+                <li key={item.name}>
+                  <span className="moments__when">{item.when}</span>
+                  <strong>{item.name}</strong>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="discarded">
+          <p className="tag">{m.discardedLabel}</p>
+          <ul>
+            {m.discarded.map((item) => (
+              <li key={item.name}>
+                <strong>{item.name}</strong> {item.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

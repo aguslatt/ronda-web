@@ -1,7 +1,6 @@
 import { useState, type CSSProperties } from 'react'
-import { investment as inv } from '../content'
+import { chapters, investment as inv } from '../content'
 import { SectionHead } from '../components/SectionHead'
-import { Refs } from '../components/Refs'
 import { openAssistant } from '../assistant/bus'
 import { useInView } from '../hooks/useInView'
 import { Calculator } from '../interactive/Calculator'
@@ -16,28 +15,30 @@ export function Investment() {
   let offset = 0
 
   return (
-    <section id={inv.id} className="section section--papel investment" aria-labelledby={`${inv.id}-titulo`}>
+    <section id={inv.id} className="lamina investment" aria-labelledby={`${inv.id}-titulo`}>
       <div className="wrap">
-        <SectionHead number={inv.number} eyebrow={inv.eyebrow} title={inv.title} titleId={`${inv.id}-titulo`} />
+        <SectionHead refs={inv.refs} chapter={chapters.media} title={inv.title} titleId={`${inv.id}-titulo`} />
 
         <div className="investment__top">
-          <div className="total" data-reveal>
-            <span className="label">{inv.totalLabel}</span>
+          <div className="total">
+            <p className="tag">{inv.totalLabel}</p>
             <strong className="total__value">
               <CountUp value={pesos(inv.total)} duration={1800} />
             </strong>
             <p>{inv.totalNote}</p>
             <p className="total__net">
-              Neto: <strong>{pesos(inv.net)}</strong>. {inv.netNote}
+              Neto: <strong>{pesos(inv.net)}</strong>
             </p>
+            <p className="note">{inv.netNote}</p>
           </div>
-          <p className="investment__method" data-reveal data-delay="1">
-            {inv.method}
-          </p>
+          <div className="investment__method">
+            <p className="tag">{inv.methodLabel}</p>
+            <p>{inv.method}</p>
+          </div>
         </div>
 
-        <div ref={ref} className={`budget card${inView ? ' is-in' : ''}`}>
-          <h3 className="subtitulo">{inv.distributionTitle}</h3>
+        <div ref={ref} className={`budget${inView ? ' is-in' : ''}`}>
+          <p className="tag">{inv.distributionLabel}</p>
           <div className="budget__bar" aria-hidden="true">
             {inv.items.map((item, index) => {
               const style = { '--o': offset, '--w': item.pct, '--d': `${index * 70}ms` } as CSSProperties
@@ -93,7 +94,7 @@ export function Investment() {
               </tr>
             </tfoot>
           </table>
-          <button type="button" className="btn btn-linea btn-sm" onClick={() => openAssistant('¿Cómo se reparte el presupuesto?', 'presupuesto-distribucion')}>
+          <button type="button" className="text-button" onClick={() => openAssistant('¿Cómo se reparte el presupuesto?', 'presupuesto-distribucion')}>
             {inv.askLabel}
           </button>
         </div>
@@ -101,25 +102,19 @@ export function Investment() {
         <Calculator />
 
         <div className="investment__grid">
-          <div className="payback">
-            <h3 className="subtitulo" data-reveal>
-              {inv.paybackTitle}
-            </h3>
-            <ul>
-              {inv.payback.map((item, index) => (
-                <li key={item.value} data-reveal data-delay={String(index)}>
-                  <strong>{item.value}</strong>
-                  <p>{item.label}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="investment__why card" data-reveal>
-            <h3 className="subtitulo">{inv.whyTitle}</h3>
+          <ul className="payback">
+            {inv.payback.map((item) => (
+              <li key={item.value}>
+                <strong>{item.value}</strong>
+                <p>{item.label}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="investment__why">
+            <p className="tag">{inv.whyLabel}</p>
             <p>{inv.why}</p>
           </div>
         </div>
-        <Refs refs={inv.refs} />
       </div>
     </section>
   )

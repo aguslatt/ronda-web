@@ -1,32 +1,32 @@
 import type { ReactNode } from 'react'
+import { tif } from '../content'
 
 interface SectionHeadProps {
-  number: string
-  eyebrow: string
+  /** Apartados del TIF que respaldan la lámina */
+  refs: string
+  /** Capítulo del TIF, en verde a la derecha (como en las láminas de las piezas) */
+  chapter: string
   title: ReactNode
   titleId: string
-  text?: ReactNode
-  center?: boolean
-  className?: string
+  tone?: 'claro' | 'oscuro'
 }
 
-/** Cabecera de sección: número y etiqueta en verde, titular en rojo y bajada. */
-export function SectionHead({ number, eyebrow, title, titleId, text, center = false, className = '' }: SectionHeadProps) {
+/**
+ * Cabecera de lámina, con la grilla de las piezas de la campaña: una fila con el
+ * apartado del TIF y el capítulo, una línea fina y el titular rojo en mayúsculas.
+ */
+export function SectionHead({ refs, chapter, title, titleId, tone = 'claro' }: SectionHeadProps) {
   return (
-    <header className={`section-head${center ? ' section-head--center' : ''} ${className}`}>
-      <p className="kicker" data-reveal="fade">
-        <span className="kicker__number">{number}</span>
-        <span aria-hidden="true">·</span>
-        {eyebrow}
-      </p>
-      <h2 id={titleId} className="titulo" data-reveal>
+    <header className={`bh bh--${tone}`}>
+      <div className="bh__row">
+        <span className="bh__refs">
+          {tif.refPrefix} {refs}
+        </span>
+        <span className="bh__chapter">{chapter}</span>
+      </div>
+      <h2 id={titleId} className="bh__title">
         {title}
       </h2>
-      {text && (
-        <p className="bajada" data-reveal data-delay="1">
-          {text}
-        </p>
-      )}
     </header>
   )
 }

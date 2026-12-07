@@ -17,7 +17,7 @@
       1600
     ]
   },
-  "sillon-madre-hija": {
+  "sillon-abuela-nieta": {
     "width": 1600,
     "height": 900,
     "widths": [
@@ -44,12 +44,166 @@
       1920
     ]
   },
-  "kiosco": {
-    "width": 1260,
-    "height": 642,
+  "grafica-01": {
+    "width": 1920,
+    "height": 1080,
     "widths": [
       640,
-      1260
+      1280,
+      1920
+    ]
+  },
+  "grafica-03": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "grafica-04": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "pieza-posteos": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      640,
+      1280,
+      2400
+    ]
+  },
+  "pieza-historias": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "pieza-kiosco": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "pieza-ndn": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      640,
+      1280,
+      2400
+    ]
+  },
+  "pieza-creevy": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      640,
+      1280,
+      2400
+    ]
+  },
+  "pieza-rappi": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      640,
+      1280,
+      2400
+    ]
+  },
+  "pieza-mercado-ads": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      640,
+      1280,
+      2400
+    ]
+  },
+  "stand-btl": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "btl-fotogramas": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "poster-lanzamiento": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "poster-armado": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "poster-amistad": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "poster-abuela-nieta": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "poster-padre-hijo": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "poster-cine": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      640,
+      1280,
+      1600
     ]
   },
   "romance-logo-verde": {
@@ -74,37 +228,6 @@
     "widths": [
       320,
       620
-    ]
-  },
-  "romance-medallon": {
-    "width": 300,
-    "height": 300,
-    "widths": [
-      300
-    ]
-  },
-  "romance-cebada": {
-    "width": 800,
-    "height": 800,
-    "widths": [
-      480,
-      800
-    ]
-  },
-  "romance-cosecha": {
-    "width": 1000,
-    "height": 700,
-    "widths": [
-      640,
-      1000
-    ]
-  },
-  "medio-luzu-tv": {
-    "width": 560,
-    "height": 162,
-    "widths": [
-      280,
-      560
     ]
   },
   "autoras": {

@@ -1,69 +1,82 @@
-import { audience as a } from '../content'
+import { useId, useState, type KeyboardEvent } from 'react'
+import { audience as a, chapters } from '../content'
 import { SectionHead } from '../components/SectionHead'
-import { Refs } from '../components/Refs'
-import { CountUp } from '../interactive/CountUp'
 
+/** 6.3.5 a 6.3.9: público, clusters y el cambio que busca la comunicación (ahora / luego). */
 export function Audience() {
+  const [state, setState] = useState(0)
+  const id = useId()
+  const current = a.states[state]
+
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    const next = state === 0 ? 1 : 0
+    setState(next)
+    document.getElementById(`${id}-tab-${next}`)?.focus()
+  }
+
   return (
-    <section id={a.id} className="section audience" aria-labelledby={`${a.id}-titulo`}>
+    <section id={a.id} className="lamina audience" aria-labelledby={`${a.id}-titulo`}>
       <div className="wrap">
-        <SectionHead number={a.number} eyebrow={a.eyebrow} title={a.title} titleId={`${a.id}-titulo`} text={a.text} />
+        <SectionHead refs={a.refs} chapter={chapters.brief} title={a.title} titleId={`${a.id}-titulo`} />
 
-        <ul className="figures">
-          {a.figures.map((figure, index) => (
-            <li key={figure.value} data-reveal data-delay={String(index)}>
-              <strong>
-                <CountUp value={figure.value} />
-              </strong>
-              <p>{figure.label}</p>
-            </li>
+        <div className="audience__top">
+          <p className="audience__text">{a.text}</p>
+          <div className="audience__size">
+            <p className="audience__number">{a.size.value}</p>
+            <p>{a.size.label}</p>
+          </div>
+        </div>
+
+        <div className="clusters">
+          <div>
+            <p className="tag">{a.clustersLabel}</p>
+            <p>{a.clustersText}</p>
+          </div>
+          {a.clusters.map((cluster) => (
+            <article key={cluster.name} className="cluster">
+              <p className="cluster__range">{cluster.range}</p>
+              <h3 className="cluster__name">{cluster.name}</h3>
+              <p className="cluster__aim">{cluster.aim}</p>
+            </article>
           ))}
-        </ul>
-
-        <div className="audience__grid">
-          <div className="audience__block card" data-reveal>
-            <h3 className="subtitulo">{a.clustersTitle}</h3>
-            <ul className="clusters">
-              {a.clusters.map((cluster) => (
-                <li key={cluster.range}>
-                  <span className="clusters__range">{cluster.range}</span>
-                  <strong>{cluster.name}</strong>
-                  <span className="clusters__aim">{cluster.aim}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="audience__block card" data-reveal data-delay="1">
-            <h3 className="subtitulo">{a.audiencesTitle}</h3>
-            <ul className="audiences">
-              {a.audiences.map((item, index) => (
-                <li key={item.name} className={index === 0 ? 'is-main' : ''}>
-                  <span className="audiences__who">{item.who}</span>
-                  <strong>{item.name}</strong>
-                  <p>{item.role}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        <div className="moments">
-          <h3 className="subtitulo" data-reveal>
-            {a.momentsTitle}
-          </h3>
-          <ol className="moments__list">
-            {a.moments.map((moment, index) => (
-              <li key={moment.name} data-reveal data-delay={String(index)}>
-                <span className="label">{moment.when}</span>
-                <strong>{moment.name}</strong>
-                <p>{moment.text}</p>
-                <p className="moments__media">{moment.media}</p>
-              </li>
+        <div className={`shift shift--${current.key}`}>
+          <div className="shift__head">
+            <p className="shift__question">{a.switchLabel}</p>
+            <div className="shift__tabs" role="tablist" aria-label={a.switchLabel} onKeyDown={onKey}>
+              {a.states.map((item, index) => (
+                <button
+                  key={item.key}
+                  id={`${id}-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === state}
+                  aria-controls={`${id}-panel`}
+                  tabIndex={index === state ? 0 : -1}
+                  onClick={() => setState(index)}
+                >
+                  {item.tab}
+                </button>
+              ))}
+            </div>
+          </div>
+          <dl id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${state}`} className="shift__rows" key={current.key}>
+            {current.rows.map((row) => (
+              <div key={row.verb} className="shift__row">
+                <dt>{row.verb}</dt>
+                <dd>{row.text}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </div>
-        <Refs refs={a.refs} />
+
+        <div className="action">
+          <p className="tag">{a.actionLabel}</p>
+          <p className="action__text">{a.action}</p>
+        </div>
       </div>
     </section>
   )

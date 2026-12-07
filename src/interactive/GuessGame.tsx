@@ -47,9 +47,9 @@ export function GuessGame() {
   }, [shown])
 
   return (
-    <div className="guess card" data-reveal>
+    <div className="guess">
       <div className="guess__top">
-        <p className="label">{f.explorerLabel}</p>
+        <p className="tag">{f.explorerLabel}</p>
         <p className="guess__intro">{f.explorerIntro}</p>
       </div>
       <div className="guess__tabs" role="tablist" aria-label={f.explorerLabel} onKeyDown={onKey}>
@@ -89,7 +89,7 @@ export function GuessGame() {
         {!shown ? (
           <div className="guess__controls">
             <label className="guess__slider">
-              <span className="label">{f.guess.yours}</span>
+              <span className="tag">{f.guess.yours}</span>
               <strong>{guess}%</strong>
               <input type="range" min={0} max={100} value={guess} onChange={(event) => setGuess(Number(event.target.value))} aria-label={`${f.guess.yours}: ${stat.question}`} />
             </label>
@@ -102,11 +102,11 @@ export function GuessGame() {
             <p className="guess__verdict">{verdict}</p>
             <div className="guess__compare">
               <span>
-                <span className="label">{f.guess.yours}</span>
+                <span className="tag">{f.guess.yours}</span>
                 <strong className="is-guess">{guess}%</strong>
               </span>
               <span>
-                <span className="label">{f.guess.real}</span>
+                <span className="tag">{f.guess.real}</span>
                 <strong className="is-real">{stat.display}</strong>
               </span>
             </div>

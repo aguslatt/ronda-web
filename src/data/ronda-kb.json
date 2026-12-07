@@ -1,7 +1,7 @@
 {
  "source": {
-  "label": "Tesis de Publicidad (UADE) · Gutiérrez Pinzón y Lattanzi",
-  "note": "Respuestas redactadas a partir de la versión final de la tesis, con el apartado que las respalda."
+  "label": "TIF de Publicidad (UADE) · Gutiérrez Pinzón y Lattanzi",
+  "note": "Respuestas redactadas a partir de la versión final del TIF, con el apartado que las respalda."
  },
  "featured": [
   "concepto-cual",
@@ -16,14 +16,14 @@
  "faq": [
   {
    "id": "general-tema",
-   "question": "¿De qué trata la tesis?",
+   "question": "¿De qué trata el TIF?",
    "answer": "Es el Trabajo Integrador Final de la Licenciatura en Publicidad de UADE (2026). Parte de la revalorización del mate como bebida gregaria y desarrolla una investigación, un brief y una campaña integral para Yerba Mate Romance: «El mate que te debo».",
    "refs": [
     "Introducción",
     "6.3"
    ],
    "keywords": [
-    "tesis",
+    "TIF",
     "trabajo final",
     "tif",
     "tema",
@@ -38,7 +38,7 @@
   {
    "id": "general-brief",
    "question": "¿Qué es este brief digital?",
-   "answer": "Es la versión web del brief de la campaña. Recorre el diagnóstico, el público, el insight, los objetivos, el concepto, la idea creativa, el plan de medios y la inversión, con el apartado de la tesis que respalda cada dato.",
+   "answer": "Es la versión web del brief de la campaña. Recorre el diagnóstico, el público, el insight, los objetivos, el concepto, la idea creativa, el plan de medios y la inversión, con el apartado del TIF que respalda cada dato.",
    "refs": [
     "6.3",
     "7.1"
@@ -720,7 +720,7 @@
   {
    "id": "medios-kiosco",
    "question": "¿Qué es el Kiosco Romance?",
-   "answer": "Un camión con estética de foodtruck, brandeado y con dos pantallas LED, que va a seis universidades de CABA y GBA y a parques en cuatro fines de semana: 10 jornadas, con unos 6.300 contactos por jornada.",
+   "answer": "Un camión con estética de foodtruck, brandeado y con pantallas LED, que se estaciona en universidades de CABA y GBA y, los fines de semana, en parques donde se genera la ronda. Son 10 jornadas (abril 4, mayo 3 y junio 3) y 63.000 contactos estimados. Como es una acción de contacto directo con el target, el plan la cuenta como BTL itinerante.",
    "refs": [
     "8.4.7"
    ],
@@ -863,7 +863,7 @@
   },
   {
    "id": "autoras-quienes",
-   "question": "¿Quiénes hicieron la tesis?",
+   "question": "¿Quiénes hicieron el TIF?",
    "answer": "Andrea Valentina Gutiérrez Pinzón, a cargo de la planificación estratégica y los medios, y Agustina Lattanzi, a cargo de la dirección creativa y la comunicación digital.",
    "refs": [
     "6.3.18"

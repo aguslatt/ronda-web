@@ -12,7 +12,7 @@ export function Footer() {
             {site.campaign}. <span>{site.label}</span>
           </p>
           <p>
-            {a.authors.join(' y ')} · {a.program} · {a.university} · {a.year}
+            {a.authors.join(' y ')}. {a.program}, {a.university}, {a.year}.
           </p>
           <p>
             {contact.label}: <a href={`mailto:${contact.email}`}>{contact.email}</a>
@@ -35,7 +35,7 @@ export function Footer() {
           <p>
             {credits.brandAssets}{' '}
             <a href={credits.brandUrl} target="_blank" rel="noopener">
-              Sitio de Romance
+              yerbamateromance.com.ar
             </a>
             .
           </p>

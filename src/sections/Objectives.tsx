@@ -1,65 +1,87 @@
-import { objectives as o } from '../content'
+import type { CSSProperties } from 'react'
+import { chapters, objectives as o } from '../content'
 import { SectionHead } from '../components/SectionHead'
-import { Disclosure } from '../components/Disclosure'
-import { Refs } from '../components/Refs'
+import { Picture } from '../components/Picture'
+import { CountUp } from '../interactive/CountUp'
+import { useInView } from '../hooks/useInView'
 
+const pct = (value: number) => `${value.toLocaleString('es-AR', { maximumFractionDigits: 1 })}%`
+
+/** 6.3.1 a 6.3.4: objetivos de marketing y comunicación, metas de la encuesta y producto. */
 export function Objectives() {
+  const [ref, inView] = useInView<HTMLDivElement>(0.3)
+
   return (
-    <section id={o.id} className="section section--papel objectives" aria-labelledby={`${o.id}-titulo`}>
+    <section id={o.id} className="lamina objectives" aria-labelledby={`${o.id}-titulo`}>
       <div className="wrap">
-        <SectionHead number={o.number} eyebrow={o.eyebrow} title={o.title} titleId={`${o.id}-titulo`} />
+        <SectionHead refs={o.refs} chapter={chapters.brief} title={o.title} titleId={`${o.id}-titulo`} />
 
-        <ol className="objectives__cards">
-          {o.cards.map((card, index) => (
-            <li key={card.tag} className="card objective" data-reveal data-delay={String(index)}>
-              <span className="objective__tag">{card.tag}</span>
-              <strong className="objective__value">{card.value}</strong>
-              <p className="objective__text">{card.text}</p>
-              {card.detail && <p className="objective__detail">{card.detail}</p>}
-              <Refs refs={card.refs} />
-            </li>
+        <div className="objectives__grid">
+          {o.cards.map((card) => (
+            <article key={card.tag} className="goal">
+              <p className="tag">{card.tag}</p>
+              <p className="goal__value">
+                <CountUp value={card.value} />
+              </p>
+              <p className="goal__text">{card.text}</p>
+            </article>
           ))}
-        </ol>
+        </div>
 
-        <div className="systems">
-          <h3 className="subtitulo" data-reveal>
-            {o.systemsTitle}
-          </h3>
-          <ul className="systems__list">
-            {o.systems.map((system, index) => (
-              <li key={system.name} data-reveal data-delay={String(index)}>
-                <span className="label">{system.name}</span>
-                <strong>{system.value}</strong>
-                <p>{system.text}</p>
+        <div className="jtbd">
+          <p className="tag">{o.jtbdLabel}</p>
+          <p className="jtbd__text">{o.jtbd}</p>
+        </div>
+
+        <div ref={ref} className={`meters${inView ? ' is-in' : ''}`}>
+          <p className="tag">{o.goalsTitle}</p>
+          <ul>
+            {o.goals.map((goal) => (
+              <li key={goal.label} style={{ '--from': goal.from, '--to': goal.to } as CSSProperties}>
+                <span className="meters__label">{goal.label}</span>
+                <span className="meters__track" aria-hidden="true">
+                  <span className="meters__from" />
+                  <span className="meters__to" />
+                </span>
+                <span className="meters__values">
+                  <span>
+                    {o.goalsLabels.from} <strong>{pct(goal.from)}</strong>
+                  </span>
+                  <span className="meters__meta">
+                    {o.goalsLabels.to} <strong>{pct(goal.to)}</strong>
+                  </span>
+                </span>
               </li>
             ))}
           </ul>
+          <p className="note">{o.goalsNote}</p>
         </div>
 
-        <div className="change" data-reveal>
-          <h3 className="subtitulo">{o.changeTitle}</h3>
-          <div className="change__table" role="table" aria-label={o.changeTitle}>
-            <div className="change__row change__row--head" role="row">
-              <span role="columnheader">{o.changeLabels.today}</span>
-              <span role="columnheader">{o.changeLabels.target}</span>
-            </div>
-            {o.change.map((row) => (
-              <div key={row.today} className="change__row" role="row">
-                <span role="cell">{row.today}</span>
-                <span role="cell">{row.target}</span>
-              </div>
-            ))}
+        <div className="product">
+          <Picture name={o.product.image.name} alt={o.product.image.alt} sizes="(min-width: 900px) 260px, 50vw" className="product__pack" />
+          <div className="product__body">
+            <p className="tag">{o.product.label}</p>
+            <h3 className="product__name">
+              {o.product.name} <span>{o.product.formats}</span>
+            </h3>
+            <ul className="product__facts">
+              {o.product.facts.map((fact) => (
+                <li key={fact.value}>
+                  <strong>{fact.value}</strong>
+                  <span>{fact.label}</span>
+                </li>
+              ))}
+            </ul>
+            <dl className="product__benefits">
+              {o.product.benefits.map((benefit) => (
+                <div key={benefit.label}>
+                  <dt>{benefit.label}</dt>
+                  <dd>{benefit.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
-
-        <Disclosure summary={o.measure.summary}>
-          <ul className="bullets">
-            {o.measure.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Disclosure>
-        <Refs refs={o.refs} />
       </div>
     </section>
   )

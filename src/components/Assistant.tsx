@@ -42,8 +42,8 @@ function Chips({ items, onPick }: { items: KbAnswer[]; onPick: (question: string
 
 /**
  * “Preguntale a Ronda”: panel lateral no modal. Responde solo con la base verificada
- * de la tesis, muestra las páginas de referencia y deriva al correo del proyecto
- * cuando la información no está en la tesis.
+ * del TIF, muestra las páginas de referencia y deriva al correo del proyecto
+ * cuando la información no está en el TIF.
  */
 export function Assistant() {
   const [open, setOpen] = useState(false)
@@ -78,7 +78,7 @@ export function Assistant() {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
     const selectors =
-      '.hero__meter, .hero__actions, .closing, .site-footer, .budget, .flow, .channel, .faq__ask, .explorer, .story, .idea__foot'
+      '.hero__foot, .closing, .site-footer, .budget, .flow, .channel, .story, .calc, .guess, .tile'
     let observer: IntersectionObserver | null = null
     const visible = new Set<Element>()
     const setup = () => {

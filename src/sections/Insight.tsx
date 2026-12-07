@@ -1,33 +1,22 @@
-import { insight as i } from '../content'
+import { chapters, insight as i } from '../content'
+import { SectionHead } from '../components/SectionHead'
 import { Picture } from '../components/Picture'
-import { Refs } from '../components/Refs'
-import { Excuses } from '../interactive/Excuses'
 
-/** El insight a pantalla completa, sobre el sillón vacío. */
+/** 6.3.10 y 6.3.11: el insight y el punto más importante a comunicar, sobre el sillón vacío. */
 export function Insight() {
   return (
-    <section id={i.id} className="insight" aria-labelledby={`${i.id}-titulo`}>
+    <section id={i.id} className="lamina lamina--cuero insight" aria-labelledby={`${i.id}-titulo`}>
+      <Picture name="sillon-vacio" alt="" sizes="100vw" className="insight__photo" />
       <div className="wrap insight__inner">
-        <p className="kicker" data-reveal="fade">
-          <span className="kicker__number">{i.number}</span>
-          <span aria-hidden="true">·</span>
-          {i.eyebrow}
-        </p>
-        <h2 id={`${i.id}-titulo`} className="insight__title" data-reveal>
-          {i.lines.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </h2>
-        <p className="insight__marked" data-reveal data-delay="1">
-          {i.marked}
-        </p>
-        <p className="insight__bridge" data-reveal data-delay="2">
-          {i.bridge}
-        </p>
-        <Excuses />
-        <Refs refs={i.refs} />
+        <SectionHead refs={i.refs} chapter={chapters.brief} title={`${i.label}.`} titleId={`${i.id}-titulo`} tone="oscuro" />
+        <p className="insight__lead">{i.lead}</p>
+        <p className="insight__line">{i.line}</p>
+        <p className="insight__text">{i.text}</p>
+        <div className="insight__key">
+          <p className="tag">{i.keyPointLabel}</p>
+          <p className="insight__point">{i.keyPoint}</p>
+        </div>
       </div>
-      <Picture name={i.image.name} alt={i.image.alt} sizes="(max-width: 1400px) 100vw, 1400px" className="insight__photo" />
     </section>
   )
 }

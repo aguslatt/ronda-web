@@ -1,18 +1,18 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { closing, concept, findings, idea, insight, investment, media, objectives, pieces, presentation as p, site } from '../content'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { allPieces, findings, hero, investment, media, objectives, presentation as p, site, testimonials } from '../content'
 import { Picture } from './Picture'
 import { onOpenPresentation } from '../presentation/bus'
 import './Presentation.css'
 
 const millones = (value: number) => `$${Math.round(value / 1_000_000)} M`
 
-/** Recurso visual de cada escena, armado con los mismos datos de la web. */
+/** Recurso visual de cada escena, con las mismas piezas y datos de la web. */
 function Visual({ id }: { id: string }) {
   switch (id) {
     case 'portada':
       return (
         <figure className="pv pv--kv">
-          <Picture name={pieces.keyVisual.name} alt={pieces.keyVisual.alt} sizes="80vw" />
+          <Picture name="key-visual" alt="Key visual de la campaña." sizes="80vw" />
         </figure>
       )
     case 'diagnostico':
@@ -26,13 +26,6 @@ function Visual({ id }: { id: string }) {
           ))}
         </ul>
       )
-    case 'insight':
-      return (
-        <div className="pv pv--insight">
-          <Picture name={insight.image.name} alt="" sizes="70vw" />
-          <p>{insight.lines.join(' ')}</p>
-        </div>
-      )
     case 'objetivos':
       return (
         <ul className="pv pv--goals">
@@ -40,112 +33,84 @@ function Visual({ id }: { id: string }) {
             <li key={card.tag}>
               <span>{card.tag}</span>
               <strong>{card.value}</strong>
-              <p>{card.text}</p>
             </li>
           ))}
         </ul>
       )
+    case 'insight':
+      return (
+        <figure className="pv pv--photo">
+          <Picture name="sillon-vacio" alt="" sizes="70vw" />
+        </figure>
+      )
     case 'concepto':
       return (
-        <div className="pv pv--concept">
-          <p className="pv__sign">
-            {concept.signature.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </p>
-          <ol>
-            {concept.reasons.map((reason) => (
-              <li key={reason.title}>
-                <strong>{reason.title}</strong> {reason.text}
-              </li>
-            ))}
-          </ol>
-        </div>
+        <figure className="pv pv--photo">
+          <Picture name={hero.steps[1].image.name} alt="" sizes="70vw" />
+        </figure>
       )
-    case 'idea':
+    case 'buzon':
       return (
-        <div className="pv pv--idea">
-          <ol>
-            {idea.steps.map((step, index) => (
-              <li key={step.title}>
-                <span>0{index + 1}</span>
-                <strong>{step.title}</strong>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          <Picture name={idea.kiosk.image.name} alt={idea.kiosk.image.alt} sizes="40vw" />
-        </div>
+        <figure className="pv pv--photo">
+          <Picture name="stand-btl" alt="Stand del Buzón Romance en un supermercado." sizes="70vw" />
+        </figure>
+      )
+    case 'testimoniales':
+      return (
+        <ul className="pv pv--posters">
+          {testimonials.stories.map((story) => (
+            <li key={story.key}>
+              <Picture name={story.video.poster} alt="" sizes="30vw" />
+              <span>{story.name}</span>
+            </li>
+          ))}
+        </ul>
       )
     case 'piezas':
       return (
-        <ul className="pv pv--stories">
-          {pieces.stories.map((story) => (
-            <li key={story.name}>
-              <Picture name={story.image.name} alt={story.image.alt} sizes="26vw" />
-              <strong>{story.name}</strong>
-              <span>«{story.letter}»</span>
-            </li>
-          ))}
+        <ul className="pv pv--pieces">
+          {allPieces.map((piece) => {
+            const first = piece.media[0]
+            return (
+              <li key={piece.n}>
+                <Picture name={first.kind === 'video' ? first.video.poster : first.image.name} alt="" sizes="16vw" />
+                <span>{piece.n}</span>
+              </li>
+            )
+          })}
         </ul>
       )
     case 'medios':
       return (
-        <div className="pv pv--media">
-          <ol className="pv__funnel">
-            {media.funnel.map((step, index) => (
-              <li key={step.stage} style={{ '--i': index } as CSSProperties}>
-                <strong>{step.stage}</strong>
-                <span>{step.goal}</span>
-              </li>
-            ))}
-          </ol>
-          <ul className="pv__chips">
-            {media.channels.map((channel) => (
-              <li key={channel.key}>{channel.name}</li>
-            ))}
-          </ul>
-        </div>
+        <ul className="pv pv--goals">
+          {media.goalNumbers.map((item) => (
+            <li key={item.label}>
+              <span>{item.label}</span>
+              <strong>{item.value}</strong>
+            </li>
+          ))}
+        </ul>
       )
-    case 'inversion': {
-      let offset = 0
+    case 'presupuesto':
       return (
-        <div className="pv pv--budget">
-          <p className="pv__total">{millones(investment.total)}</p>
-          <div className="pv__bar">
-            {investment.items.map((item, index) => {
-              const style = { '--o': offset, '--w': item.pct } as CSSProperties
-              offset += item.pct
-              return <span key={item.label} className={`tone-${index + 1}`} style={style} />
-            })}
-          </div>
-          <ul className="pv__legend">
-            {investment.items.map((item, index) => (
-              <li key={item.label}>
-                <span className={`tone-${index + 1}`} />
-                {item.label} <strong>{item.pct.toLocaleString('es-AR')}%</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="pv pv--budget">
+          {investment.items.map((item) => (
+            <li key={item.label} style={{ ['--w' as string]: item.pct }}>
+              <span>{item.label}</span>
+              <strong>{millones(item.net)}</strong>
+            </li>
+          ))}
+        </ul>
       )
-    }
     default:
       return (
-        <div className="pv pv--closing">
-          <Picture name={site.logoLight.name} alt={site.logoLight.alt} sizes="240px" />
-          <p>
-            {closing.lines.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </p>
-          <span>{closing.sub}</span>
-        </div>
+        <figure className="pv pv--photo">
+          <Picture name={site.logoLight.name} alt={site.brand} sizes="40vw" />
+        </figure>
       )
   }
 }
 
-/** Modo presentación para la defensa: una escena por pantalla, con teclado y notas. */
 export function Presentation() {
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState(0)

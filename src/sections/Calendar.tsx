@@ -1,7 +1,6 @@
 import { Fragment, useId, useState, type CSSProperties } from 'react'
-import { calendar as c } from '../content'
+import { calendar as c, chapters } from '../content'
 import { SectionHead } from '../components/SectionHead'
-import { Refs } from '../components/Refs'
 
 /** Flowchart de las doce semanas, como en la planilla de medios. */
 function Flowchart() {
@@ -11,9 +10,9 @@ function Flowchart() {
   const month = week <= 4 ? c.months[0].name : week <= 8 ? c.months[1].name : c.months[2].name
 
   return (
-    <div className="flow card" data-reveal style={{ '--w': week } as CSSProperties}>
+    <div className="flow" style={{ '--w': week } as CSSProperties}>
       <div className="flow__scrub">
-        <label htmlFor={`${id}-week`} className="label">
+        <label htmlFor={`${id}-week`} className="tag">
           {c.scrubLabel}
         </label>
         <div className="flow__scrub-row">
@@ -100,33 +99,37 @@ function Flowchart() {
           </tbody>
         </table>
       </div>
-      <p className="flow__note">{c.note}</p>
     </div>
   )
 }
 
 export function Calendar() {
   return (
-    <section id={c.id} className="section calendar" aria-labelledby={`${c.id}-titulo`}>
+    <section id={c.id} className="lamina calendar" aria-labelledby={`${c.id}-titulo`}>
       <div className="wrap">
-        <SectionHead number={c.number} eyebrow={c.eyebrow} title={c.title} titleId={`${c.id}-titulo`} text={c.text} />
+        <SectionHead refs={c.refs} chapter={chapters.media} title={c.title} titleId={`${c.id}-titulo`} />
+        <p className="lamina__lede">{c.text}</p>
         <Flowchart />
         <div className="roadmap">
-          <h3 className="subtitulo" data-reveal>
-            {c.roadmapTitle}
-          </h3>
+          <p className="tag">{c.roadmapLabel}</p>
           <ol className="roadmap__list">
-            {c.roadmap.map((stage, index) => (
-              <li key={stage.name} className={stage.key ? 'is-key' : ''} data-reveal data-delay={String(index)}>
-                <span className="roadmap__dot" aria-hidden="true" />
-                <span className="label">{stage.when}</span>
+            {c.roadmap.map((stage) => (
+              <li key={stage.name} className={stage.key ? 'is-key' : ''}>
+                <span className="roadmap__when">{stage.when}</span>
                 <strong>{stage.name}</strong>
                 <p>{stage.text}</p>
               </li>
             ))}
           </ol>
         </div>
-        <Refs refs={c.refs} />
+        <div className="measure">
+          <p className="tag">{c.measureLabel}</p>
+          <ul>
+            {c.measure.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

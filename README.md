@@ -1,62 +1,60 @@
 # El mate que te debo · Brief digital
 
 Brief digital de la campaña integral de **Yerba Mate Romance**, «El mate que te debo»
-(tesis de Publicidad, UADE · Andrea Gutiérrez Pinzón y Agustina Lattanzi).
-La tesis lo cita como «Brief digital» en los apartados 6.3 y 7.1.
+(TIF de Publicidad, UADE · Andrea Gutiérrez Pinzón y Agustina Lattanzi).
+El TIF lo cita como «Brief digital» en los apartados 6.3 y 7.1 (Figura 24).
 
 Vite + React + TypeScript. Sin backend ni servicios externos en tiempo de ejecución:
-la tipografía y las imágenes están autoalojadas.
+la tipografía, las imágenes y los videos están autoalojados.
+
+## Regla de contenido
+
+Todo el texto sale del TIF o de las piezas de la carpeta de anexos. No hay frases inventadas:
+los titulares de cada lámina son los nombres de los apartados del TIF y las frases grandes
+son las de las piezas.
 
 ## Dirección de arte
 
-Sigue el key visual de la campaña (apartado 7.6):
+La grilla es la de las láminas de las piezas (Kiosco, Nadie Dice Nada, Creevy, Rappi, Mercado Ads):
 
-- **Fondo de estudio** en crema (`--crema`), con un grano de papel muy sutil.
+- **Fila superior** con el apartado del TIF y el capítulo en verde, sobre una línea fina.
 - **Titulares** en rojo (`--rojo`), Montserrat Black, en mayúsculas y con punto final.
-- **Concepto y bajadas** en verde (`--verde`), Montserrat liviana.
+- **Etiquetas** en verde con punto, **cifras grandes** en rojo.
 - **El set**: el sillón Chesterfield, los cubos y la alfombra de la producción de los testimoniales.
-- Logo de Romance siempre arriba; botones en cápsula; cinta roja con las frases de la campaña.
 
-Colores, tipografía y tamaños: bloque `:root` de `src/styles/global.css`.
+Colores y tipografía: bloque `:root` de `src/styles/global.css`.
 
 ## Recorrido
 
-| # | Sección | Qué tiene de interactivo |
+| Lámina | Apartado | Qué tiene |
 | --- | --- | --- |
-| 00 | Portada | **El sillón se llena**: escena fija que cambia con el scroll, del sillón vacío al key visual |
-| 01 | Diagnóstico | **Adiviná el dato**: apuesta con una perilla y grilla de 100 mates con el dato real |
-| 02 | Marca y producto | Barras de asociaciones |
-| 03 | Público | Cifras que cuentan al entrar |
-| 04 | Insight | **Excusas vencidas**: se tachan y aparece el sello |
-| 05 | Objetivos | Marketing, JTBD, comunicación y medios; objetivo por sistema |
-| 06 | Concepto | **La cuenta pendiente**: ticket que se imprime con el nombre y el tiempo |
-| 07 | La idea | **Probá el buzón**: se escribe la carta, se echa al buzón y sale el mini pack |
-| 08 | Key visual y piezas | **Abrí la carta**: el sobre se abre y el sillón vacío se llena |
-| 09 | Medios | Embudo, **una semana del target** y explorador de los siete medios |
-| 10 | Calendario | Flowchart de 12 semanas con **perilla por semana** |
-| 11 | Inversión | Distribución por rubro y **calculadora de retorno** |
-| 12 | Preguntas | Selección de la base del asistente |
+| Portada | 7.7 (piezas 7 a 10) | **El sillón se llena**: la serie gráfica en vivo; el sillón queda quieto y las fotos cambian con el scroll |
+| Diagnóstico | 6.1 y 6.2 | Datos de la encuesta con perilla y las cuatro conclusiones |
+| Objetivos | 6.3.1 a 6.3.4 | Objetivos, JTBD, metas de la encuesta y producto |
+| Público objetivo | 6.3.5 a 6.3.9 | Clusters y el cambio **ahora / luego de ver la comunicación** |
+| Insight | 6.3.10 y 6.3.11 | El insight sobre el sillón vacío |
+| Concepto | 7.2 a 7.4 | Concepto, firma, reason why, tono, video de lanzamiento y su guion |
+| Buzón Romance | 7.5 y 7.9 | Video de armado, stand BTL y fotogramas |
+| Key visual | 7.6 | Key visual con puntos y la serie gráfica |
+| Testimoniales | 7.8 | Los tres videos con la pregunta y la carta completa |
+| Piezas | 7.7 | Las 15 piezas; cada una se abre en el visor |
+| Medios | 8.2 a 8.4 | Objetivos por sistema, racional de cada medio con su pieza, embudo, audiencias |
+| Calendario | 6.3.16 y 8.5 | Flowchart de 12 semanas con perilla, timings y medición |
+| Presupuesto | 8.1 | Reparto por rubro y cuenta de retorno |
 
-Además: **Preguntale a Ronda** (asistente sin IA, con respuestas redactadas desde la tesis en
-`src/data/ronda-kb.json`), **modo presentación** (flechas, espacio, `N` para notas, `Esc`) y la ficha de las autoras.
+Además: **visor de piezas** (flechas para pasar, toque para ampliar), **Preguntale a Ronda**
+(asistente sin IA, con respuestas redactadas desde el TIF en `src/data/ronda-kb.json`),
+**modo presentación** (flechas, espacio, `N` para notas, `Esc`) y la ficha de las autoras.
 Todo respeta `prefers-reduced-motion`.
-
-## Fuentes
-
-Todos los datos salen de la versión final de la tesis: capítulos 4 a 6 (investigación y brief),
-7 (propuesta creativa) y 8 (propuesta de medios, tablas 16 a 27). Cada bloque indica el apartado
-que lo respalda. Las frases de la portada y los juegos («la cuenta pendiente», la postal) vienen
-de la landing de la campaña: https://el-mate-que-te-debo.vercel.app/
 
 ## Dónde editar
 
 | Qué | Dónde |
 | --- | --- |
-| Textos, cifras, fechas, imágenes | `src/content.ts` |
-| Respuestas del asistente y preguntas frecuentes | `src/data/ronda-kb.json` |
-| Secciones | `src/sections/` |
-| Piezas interactivas | `src/interactive/` |
-| Estilos | `src/styles/global.css`, `sections.css`, `interactive.css` |
+| Textos, cifras, fechas, imágenes y videos | `src/content.ts` |
+| Respuestas del asistente | `src/data/ronda-kb.json` |
+| Láminas | `src/sections/` |
+| Estilos | `src/styles/global.css`, `brief.css`, `widgets.css` |
 
 ### Imágenes
 
@@ -64,6 +62,13 @@ de la landing de la campaña: https://el-mate-que-te-debo.vercel.app/
 2. Registrarlo en `scripts/optimize-images.mjs`.
 3. `npm run images` regenera los WebP en `public/img/` y el manifiesto de dimensiones.
 4. Usarlo desde `src/content.ts` por su nombre.
+
+Las fotos del sillón (`sillon-*.jpg`) están alineadas entre sí para que el sillón no se mueva en la portada.
+
+### Videos
+
+Están en `public/video/`, en H.264 a 720p. Cada uno tiene su fotograma de portada (`poster-*`) y
+recién se descarga cuando alguien toca «Reproducir».
 
 ## Abrir la web
 
@@ -83,7 +88,6 @@ npm run preview    # revisa localmente la versión final
 ## Créditos
 
 - Andrea Gutiérrez Pinzón (planificación estratégica y medios) y Agustina Lattanzi (dirección creativa y comunicación digital).
-- Fotografías del set: producción propia de los testimoniales. Kiosco Romance: boceto con IA a partir del key visual.
+- Fotografías, videos y láminas: producción propia de la campaña (carpeta de anexos del TIF).
 - Romance, su logotipo y su packaging pertenecen a Gerula S.A.; se usan con fines académicos.
-- Logo de Luzu TV: sitio oficial, solo para identificar el medio propuesto.
 - Tipografía: Montserrat (SIL Open Font License).

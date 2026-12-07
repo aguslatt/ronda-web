@@ -6,45 +6,48 @@
    ========================================================================== */
 
 :root {
-  /* Color: el set y el paquete */
-  --crema: #e8ded6; /* fondo de estudio */
-  --papel: #f6f0ea; /* tarjetas */
-  --blanco: #fff1e7;
-  --kraft: #d9c7b4;
+  /* Color: tomado de las piezas de la campaña */
+  --crema: #f0dec9; /* fondo de las láminas */
+  --crema-2: #e8d0ba; /* viñeta de las láminas */
+  --pared: #f3e4dc; /* pared del set */
+  --papel: #faf3ec; /* la carta */
+  --blanco: #fff6ee;
+  --kraft: #dcc6af;
   --kraft-2: #c6af98;
-  --rojo: #a81414; /* titulares */
-  --rojo-2: #7f0d0f;
-  --rojo-claro: #bc1a1a;
-  --verde: #17806f; /* concepto y bajadas */
-  --verde-2: #0f6557;
+  --rojo: #ad1515; /* titulares */
+  --rojo-2: #820e0f;
+  --rojo-claro: #c21b1b;
+  --verde: #107d6e; /* concepto y etiquetas */
+  --verde-2: #0b5f54;
   --cuero: #3a2219; /* el sillón */
+  --cuero-2: #24140f;
   --tinta: #2a1f1b;
-  --tinta-2: #6a5a52;
+  --tinta-2: #66554c;
 
-  --linea: rgba(58, 34, 25, 0.14);
-  --linea-fuerte: rgba(58, 34, 25, 0.38);
+  --linea: rgba(58, 34, 25, 0.16);
+  --linea-fuerte: rgba(58, 34, 25, 0.42);
   --foco: var(--verde);
 
-  --radio-s: 0.75rem;
-  --radio-m: 1.25rem;
-  --radio-l: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
-  --sombra: 0 1px 2px rgba(58, 34, 25, 0.06), 0 22px 44px -22px rgba(58, 34, 25, 0.38);
-  --sombra-alta: 0 2px 6px rgba(58, 34, 25, 0.08), 0 40px 80px -30px rgba(58, 34, 25, 0.45);
+  --radio-s: 4px;
+  --radio-m: 8px;
+  --radio-l: 14px;
+  --sombra: 0 1px 2px rgba(58, 34, 25, 0.08), 0 18px 36px -24px rgba(58, 34, 25, 0.5);
+  --sombra-alta: 0 2px 6px rgba(58, 34, 25, 0.1), 0 40px 80px -36px rgba(58, 34, 25, 0.6);
 
   /* Tipografía */
   --f: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fs-hero: clamp(2.35rem, 1rem + 5.6vw, 5.6rem);
-  --fs-impact: clamp(2.2rem, 0.9rem + 5.2vw, 5.4rem);
+  --fs-title: clamp(3.1rem, 0.9rem + 9.2vw, 10.5rem);
+  --fs-display: clamp(2.1rem, 0.9rem + 4.6vw, 5.6rem);
   --fs-h2: clamp(2rem, 1.1rem + 3.4vw, 3.9rem);
-  --fs-h3: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  --fs-h3: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
   --fs-body: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
-  --fs-lede: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --fs-lede: clamp(1.125rem, 1rem + 0.55vw, 1.45rem);
   --fs-small: 0.875rem;
 
   /* Grilla y espacio */
-  --max: 1220px;
-  --gutter: clamp(1.25rem, 0.4rem + 3.6vw, 3.5rem);
-  --space-section: clamp(5rem, 3rem + 7vw, 9.5rem);
+  --max: 1360px;
+  --gutter: clamp(1.25rem, 0.4rem + 3.6vw, 3.75rem);
+  --space-section: clamp(4.5rem, 2.5rem + 7vw, 9rem);
   --header-h: 4.25rem;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -388,7 +391,7 @@ main:focus {
   font-size: 0.7rem;
 }
 
-/* Referencias a la tesis */
+/* Referencias al TIF */
 .refs {
   color: var(--tinta-2);
   font-size: 0.78rem;
@@ -398,79 +401,4 @@ main:focus {
 
 .refs strong {
   font-weight: 700;
-}
-
-/* Cinta de frases, como en la landing de la campaña */
-.cinta {
-  overflow: hidden;
-  padding-block: 1rem;
-  background: var(--rojo);
-  color: var(--blanco);
-  font-size: clamp(0.85rem, 0.75rem + 0.4vw, 1.05rem);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.cinta__track {
-  display: inline-flex;
-  gap: 2.5rem;
-  padding-left: 2.5rem;
-  animation: cinta 38s linear infinite;
-}
-
-.cinta__track span::after {
-  content: '·';
-  margin-left: 2.5rem;
-  opacity: 0.55;
-}
-
-@keyframes cinta {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cinta__track {
-    animation: none;
-  }
-}
-
-/* ==========================================================================
-   Entradas por sección (useReveal)
-   ========================================================================== */
-.reveal-ready [data-reveal]:not(.is-revealed) {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-.reveal-ready [data-reveal] {
-  transition:
-    opacity 700ms var(--ease),
-    transform 700ms var(--ease);
-}
-
-.reveal-ready [data-reveal='fade']:not(.is-revealed) {
-  transform: none;
-}
-
-.reveal-ready [data-reveal][data-delay='1'] {
-  transition-delay: 90ms;
-}
-
-.reveal-ready [data-reveal][data-delay='2'] {
-  transition-delay: 180ms;
-}
-
-.reveal-ready [data-reveal][data-delay='3'] {
-  transition-delay: 270ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-ready [data-reveal]:not(.is-revealed) {
-    opacity: 1;
-    transform: none;
-  }
 }

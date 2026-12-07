@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { loadFonts } from './fonts'
 import './styles/global.css'
-import './styles/sections.css'
-import './styles/interactive.css'
+import './styles/widgets.css'
+import './styles/brief.css'
 
 /*
  * La entrada espera a que Montserrat esté cargada, para que los titulares no se

@@ -1,0 +1,736 @@
+/* ==========================================================================
+   Controles que se conservan: perillas, «La encuesta», calendario, reparto y cuenta.
+   ========================================================================== */
+/* ==========================================================================
+   Piezas interactivas del brief
+   ========================================================================== */
+
+/* Perillas: el mismo control en toda la web */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--kraft);
+}
+
+input[type='range']::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--kraft);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -0.55rem;
+  border: 4px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--rojo);
+  box-shadow: 0 4px 12px rgba(168, 20, 20, 0.45);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 4px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--rojo);
+  box-shadow: 0 4px 12px rgba(168, 20, 20, 0.45);
+}
+
+input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.guess {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+}
+
+.guess__intro {
+  margin-top: 0.3rem;
+  color: var(--tinta-2);
+  font-size: 0.92rem;
+}
+
+.guess__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.guess__tabs button {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem;
+  border: 1.5px solid var(--linea);
+  border-radius: var(--radio-s);
+  background: transparent;
+  color: var(--tinta-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast);
+}
+
+.guess__tabs button span {
+  color: var(--tinta);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.guess__tabs button[aria-selected='true'] {
+  border-color: var(--rojo);
+  background: var(--rojo);
+  color: rgba(255, 241, 231, 0.85);
+}
+
+.guess__tabs button[aria-selected='true'] span {
+  color: var(--blanco);
+}
+
+.guess__panel {
+  display: grid;
+  gap: 1rem;
+  animation: panel-in 420ms var(--ease);
+}
+
+.guess__question {
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.guess__grid {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.guess__grid span {
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--kraft);
+  transition:
+    background 200ms var(--ease),
+    border-color 200ms var(--ease),
+    transform 300ms var(--ease);
+}
+
+.guess__grid span.is-guess {
+  border-color: var(--verde);
+  background: rgba(23, 128, 111, 0.2);
+}
+
+.guess__grid.is-shown span {
+  transition-delay: calc(var(--i) * 9ms);
+}
+
+.guess__grid.is-shown span.is-real {
+  background: var(--rojo);
+  transform: scale(1.05);
+}
+
+.guess__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+}
+
+.guess__slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 0.5rem;
+}
+
+.guess__slider strong {
+  color: var(--verde);
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.guess__slider input {
+  grid-column: 1 / -1;
+}
+
+.guess__result {
+  display: grid;
+  gap: 0.6rem;
+  animation: panel-in 420ms var(--ease);
+}
+
+.guess__verdict {
+  color: var(--rojo);
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.guess__compare {
+  display: flex;
+  gap: 2rem;
+}
+
+.guess__compare > span {
+  display: grid;
+}
+
+.guess__compare strong {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.guess__compare .is-guess {
+  color: var(--verde);
+}
+
+.guess__compare .is-real {
+  color: var(--rojo);
+}
+
+.guess__label {
+  font-weight: 800;
+}
+
+.guess__explanation,
+.guess__base {
+  color: var(--tinta-2);
+  font-size: 0.92rem;
+}
+
+.guess__base {
+  font-size: 0.8rem;
+}
+
+.guess__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.guess__again {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--verde);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .guess__tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .guess__grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .guess__controls {
+    grid-template-columns: 1fr;
+  }
+}
+.calc {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding: clamp(1.4rem, 1rem + 1.5vw, 2.4rem);
+}
+
+.calc__intro {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 52rem;
+}
+
+.calc__intro p {
+  color: var(--tinta-2);
+}
+
+.calc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+}
+
+.calc__inputs {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.calc__inputs label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.calc__inputs label strong {
+  color: var(--rojo);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.calc__scenario {
+  justify-self: start;
+  margin-top: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--verde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--verde);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.calc__scenario.is-on {
+  background: var(--verde);
+  color: #fff;
+}
+
+.calc__outputs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.calc__gauge {
+  display: grid;
+  place-items: center;
+  width: clamp(8rem, 6rem + 5vw, 11rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--verde) calc(var(--v) * 1%), var(--kraft) 0);
+  transition: background 300ms;
+}
+
+.calc__gauge span {
+  display: grid;
+  place-items: center;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fcf8f3;
+  color: var(--verde);
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.2rem);
+  font-weight: 900;
+}
+
+.calc__outputs ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.calc__outputs li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.calc__outputs strong {
+  color: var(--rojo);
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc__outputs li span {
+  color: var(--tinta-2);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 900px) {
+  .calc__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .calc__outputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flow {
+  padding: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+}
+
+.flow__scroll {
+  overflow-x: auto;
+}
+
+.flow__table {
+  width: 100%;
+  min-width: 52rem;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 0.82rem;
+  table-layout: fixed;
+}
+
+.flow__table col.flow__col-name {
+  width: 13.5rem;
+}
+
+.flow__table tr.flow__group-row th {
+  padding: 0.9rem 0 0.1rem;
+  color: var(--verde);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.flow__table th {
+  font-weight: 700;
+  text-align: left;
+}
+
+.flow__months th {
+  padding: 0.55rem;
+  border-radius: 8px;
+  background: var(--kraft);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.flow__months th:first-child {
+  background: none;
+}
+
+.flow__weeks th {
+  padding: 0.5rem 0.25rem;
+  border-radius: 8px;
+  background: var(--cuero);
+  color: var(--blanco);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.flow__weeks th span {
+  display: block;
+  font-weight: 900;
+}
+
+.flow__weeks th:first-child {
+  padding-left: 0.75rem;
+  text-align: left;
+}
+
+.flow__table tbody th {
+  padding: 0.35rem 0.6rem 0.35rem 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flow__table td {
+  height: 2rem;
+  border-radius: 7px;
+  background: var(--crema);
+}
+
+.flow__table td.is-on {
+  background: var(--rojo);
+}
+
+.tone-1 {
+  background: var(--rojo);
+}
+.tone-2 {
+  background: var(--verde);
+}
+.tone-3 {
+  background: var(--cuero);
+}
+.tone-4 {
+  background: #c44a3a;
+}
+.tone-5 {
+  background: #5fa596;
+}
+.tone-6 {
+  background: var(--kraft-2);
+}
+.tone-7 {
+  background: #8a6a55;
+}
+.tone-8 {
+  background: #d9b8a6;
+}
+
+.investment__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+  margin-bottom: 2rem;
+}
+
+.total {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.total__value {
+  color: var(--rojo);
+  font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.total p {
+  color: var(--tinta-2);
+}
+
+.total__net strong {
+  color: var(--tinta);
+}
+
+.investment__method {
+  color: var(--tinta-2);
+}
+
+.budget {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+}
+
+.budget > .btn {
+  justify-self: start;
+}
+
+.budget__bar {
+  position: relative;
+  height: 2.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--crema);
+}
+
+.budget__bar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--o) * 1%);
+  width: calc(var(--w) * 1%);
+  border-right: 2px solid var(--blanco);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform 700ms var(--ease) var(--d),
+    filter var(--t-fast);
+}
+
+.budget.is-in .budget__bar span {
+  transform: none;
+}
+
+.budget__bar span.is-hover {
+  filter: brightness(1.15);
+}
+
+.budget__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.budget__table th,
+.budget__table td {
+  padding: 0.8rem 0.6rem;
+  border-bottom: 1px solid var(--linea);
+  text-align: right;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget__table thead th {
+  color: var(--tinta-2);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.budget__table th:first-child {
+  text-align: left;
+}
+
+.budget__table tbody th {
+  display: flex;
+  gap: 0.75rem;
+  font-weight: 800;
+}
+
+.budget__table tbody th small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--tinta-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.budget__table tbody tr.is-hover {
+  background: var(--crema);
+}
+
+.budget__swatch {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.25rem;
+  border-radius: 3px;
+}
+
+.budget__table tfoot th,
+.budget__table tfoot td {
+  border-bottom: 0;
+  color: var(--rojo);
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------------------------
+   Calendario por semana
+   -------------------------------------------------------------------------- */
+.flow__scrub {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.flow__scrub-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.flow__week {
+  min-width: 7.5rem;
+  color: var(--rojo);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.flow__week span {
+  color: var(--tinta-2);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.flow__live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 4.5rem;
+  color: var(--tinta-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.flow__month {
+  color: var(--verde);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.flow__chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 0.74rem;
+  font-weight: 700;
+  animation: line-in 300ms var(--ease);
+}
+
+.flow__weeks th button {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.flow__weeks th.is-week {
+  background: var(--rojo);
+}
+
+.flow__table td.is-week {
+  box-shadow: inset 0 0 0 2px var(--cuero);
+}
+
+.flow__table td.is-week.is-on {
+  background: var(--rojo-claro);
+  transform: scale(1.06);
+}
+
+.flow__table tbody tr:not(.is-live):not(.flow__group-row) th {
+  opacity: 0.45;
+}
+
+.flow__table tbody th {
+  transition: opacity var(--t-fast);
+}
+
+@media (max-width: 560px) {
+  .flow__scrub-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Calculadora de retorno
+   -------------------------------------------------------------------------- */

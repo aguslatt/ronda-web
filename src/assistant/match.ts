@@ -1,8 +1,8 @@
 /* ==========================================================================
    “Preguntale a Ronda”: búsqueda de respuestas verificadas
-   No genera texto: elige la respuesta de la base redactada a partir de la tesis
+   No genera texto: elige la respuesta de la base redactada a partir del TIF
    que mejor coincide con la pregunta. Si no hay coincidencia suficiente, o si la
-   pregunta pide algo que la tesis no trata, deriva al correo del proyecto.
+   pregunta pide algo que el TIF no trata, deriva al correo del proyecto.
    ========================================================================== */
 import kb from '../data/ronda-kb.json'
 

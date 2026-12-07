@@ -17,24 +17,24 @@ export function Calculator() {
   const profit = kg * perKg
   const year = Math.floor((profit / investment.total) * 100)
   const months = profit > 0 ? investment.total / (profit / 12) : Infinity
-  const isThesis = growth === c.growth.value && margin === c.margin.value
+  const isTif = growth === c.growth.value && margin === c.margin.value
   const fill = Math.min(100, year)
 
   return (
-    <div className="calc card" data-reveal>
+    <div className="calc">
       <div className="calc__intro">
-        <h3 className="subtitulo">{c.title}</h3>
+        <h3 className="calc__title">{c.title}</h3>
         <p>{c.text}</p>
       </div>
       <div className="calc__grid">
         <div className="calc__inputs">
           <label htmlFor={`${id}-g`}>
-            <span className="label">{c.growth.label}</span>
+            <span className="tag">{c.growth.label}</span>
             <strong>{growth.toLocaleString('es-AR')}%</strong>
           </label>
           <input id={`${id}-g`} type="range" min={c.growth.min} max={c.growth.max} step={c.growth.step} value={growth} onChange={(event) => setGrowth(Number(event.target.value))} />
           <label htmlFor={`${id}-m`}>
-            <span className="label">{c.margin.label}</span>
+            <span className="tag">{c.margin.label}</span>
             <strong>
               {margin}% · ${number(perKg)} por kilo
             </strong>
@@ -42,7 +42,7 @@ export function Calculator() {
           <input id={`${id}-m`} type="range" min={c.margin.min} max={c.margin.max} step={c.margin.step} value={margin} onChange={(event) => setMargin(Number(event.target.value))} />
           <button
             type="button"
-            className={`calc__scenario${isThesis ? ' is-on' : ''}`}
+            className={`calc__scenario${isTif ? ' is-on' : ''}`}
             onClick={() => {
               setGrowth(c.growth.value)
               setMargin(c.margin.value)

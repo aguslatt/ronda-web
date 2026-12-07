@@ -1,114 +1,95 @@
-import type { CSSProperties } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { hero, site } from '../content'
-import { openPresentation } from '../presentation/bus'
 import { Picture } from '../components/Picture'
-import { CountUp } from '../interactive/CountUp'
 import { useScrollProgress } from '../interactive/useScrollProgress'
 
 /**
- * Portada con scroll: el sillón se llena.
- * La escena queda fija y cada tramo de scroll suma gente al sillón y cambia el titular,
- * con las frases del sistema gráfico de la campaña.
+ * Portada: la serie gráfica de la campaña, en vivo. El sillón queda quieto y, a medida
+ * que se baja, se llena: vacío, amigas, abuela y nieta, padre e hijo. Los textos son
+ * los de cada gráfica; las fotos, las del set, alineadas para que el sillón no se mueva.
  */
 export function Hero() {
-  const [trackRef, progress] = useScrollProgress<HTMLDivElement>()
+  const [ref, progress] = useScrollProgress<HTMLElement>()
   const total = hero.steps.length
   const step = Math.min(total - 1, Math.floor(progress * total * 0.999))
+  const current = hero.steps[step]
+  const [reduced, setReduced] = useState(false)
 
-  const goTo = (index: number) => {
-    const track = trackRef.current
-    if (!track) return
-    const span = track.offsetHeight - window.innerHeight
-    const top = track.getBoundingClientRect().top + window.scrollY + (span * (index + 0.5)) / total
-    window.scrollTo({ top, behavior: 'smooth' })
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  const jump = (index: number) => {
+    const element = ref.current
+    if (!element) return
+    const span = element.offsetHeight - window.innerHeight
+    const top = element.getBoundingClientRect().top + window.scrollY + span * ((index + 0.5) / total)
+    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
   }
 
   return (
-    <section id="inicio" className="hero" aria-labelledby="inicio-titulo" style={{ '--p': progress } as CSSProperties}>
-      <div ref={trackRef} className="hero__track">
-        <div className="hero__sticky">
-          <div className="hero__photos" aria-hidden="true">
-            {hero.slides.map((slide, i) => (
-              <Picture
-                key={slide.name}
-                name={slide.name}
-                alt=""
-                sizes="100vw"
-                priority={i === 0}
-                className={i === step ? 'is-active' : i < step ? 'is-past' : ''}
-              />
-            ))}
-          </div>
-
-          <div className="wrap hero__copy">
-            <Picture name={site.logo.name} alt={site.logo.alt} sizes="200px" priority className="hero__logo" />
-            <p className="kicker hero__kicker">{hero.kicker}</p>
-
-            <div className="hero__lines">
-              {hero.steps.map((item, i) => {
-                const Tag = i === 0 ? 'h1' : 'p'
-                return (
-                  <div key={item.headline} className={`hero__line${i === step ? ' is-active' : ''}`} aria-hidden={i === step ? undefined : true}>
-                    <Tag id={i === 0 ? 'inicio-titulo' : undefined} className={`hero__title${i === 0 ? ' hero__title--main' : ''}`}>
-                      {item.headline}
-                    </Tag>
-                    {item.triad ? (
-                      <p className="hero__triad">
-                        <span>{item.triad[0]}</span>
-                        <strong>{item.triad[1]}</strong>
-                        <span>{item.triad[2]}</span>
-                      </p>
-                    ) : (
-                      <div className="hero__intro">
-                        <p className="hero__lede">{hero.lede}</p>
-                        <div className="hero__actions">
-                          <a className="btn btn-rojo" href={hero.cta.href}>
-                            {hero.cta.label}
-                            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                              <path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                          </a>
-                          <button type="button" className="btn btn-linea" onClick={() => openPresentation()}>
-                            {hero.present}
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="hero__meter">
-            <span className="hero__meter-label">{step === 0 ? hero.scrollHint : hero.slidesCaption}</span>
-            <span className="hero__meter-steps" role="group" aria-label="Escenas de la portada">
-              {hero.steps.map((item, i) => (
-                <button
-                  key={item.headline}
-                  type="button"
-                  aria-label={`Escena ${i + 1} de ${total}`}
-                  aria-current={i === step ? 'step' : undefined}
-                  className={i <= step ? 'is-on' : ''}
-                  onClick={() => goTo(i)}
-                />
-              ))}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="wrap">
-        <ul className="hero__facts">
-          {hero.facts.map((fact) => (
-            <li key={fact.unit} data-reveal>
-              <strong>
-                <CountUp value={fact.value} /> <span className="hero__unit">{fact.unit}</span>
-              </strong>
-              <p>{fact.label}</p>
-            </li>
+    <section id="inicio" ref={ref} className="hero" aria-labelledby="hero-title" style={{ ['--steps' as string]: total }}>
+      <div className="hero__stage">
+        <div className="hero__photos">
+          {hero.steps.map((item, index) => (
+            <Picture
+              key={item.image.name}
+              name={item.image.name}
+              alt={index === step ? item.image.alt : ''}
+              aria-hidden={index === step ? undefined : true}
+              sizes="(orientation: portrait) 190vw, 100vw"
+              priority={index < 2}
+              className={index === step ? 'is-on' : ''}
+            />
           ))}
-        </ul>
+        </div>
+
+        <div className="hero__piece">
+          <Picture name={site.logo.name} alt={site.brand} sizes="140px" priority className="hero__logo" />
+          <p className="hero__headline" key={step} aria-live="polite">
+            {current.headline.split(' ').map((word, i) => (
+              <Fragment key={i}>
+                {i > 0 && ' '}
+                <span className="hero__word" style={{ ['--i' as string]: i }}>
+                  <span>{word}</span>
+                </span>
+              </Fragment>
+            ))}
+          </p>
+          <p className="hero__triad" key={`t-${step}`}>
+            <span>{current.triad[0]}</span>
+            <strong>{current.triad[1]}</strong>
+            <span>{current.triad[2]}</span>
+          </p>
+        </div>
+
+        <div className="hero__foot">
+          <div className="hero__id">
+            <h1 id="hero-title">{site.title}</h1>
+            <p>{site.period}</p>
+          </div>
+          <ol className="hero__steps" aria-label="Serie gráfica">
+            {hero.steps.map((item, index) => (
+              <li key={item.image.name}>
+                <button
+                  type="button"
+                  aria-current={index === step ? 'step' : undefined}
+                  aria-label={`Gráfica ${index + 1} de ${total}: ${item.headline}`}
+                  onClick={() => jump(index)}
+                >
+                  <span className="hero__tick" style={{ ['--fill' as string]: Math.max(0, Math.min(1, progress * total - index)) }} />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <a className="hero__cta" href={hero.cta.href}>
+            {hero.cta.label}
+          </a>
+        </div>
       </div>
     </section>
   )

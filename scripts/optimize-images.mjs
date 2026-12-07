@@ -12,25 +12,38 @@ const OUT = path.join(root, 'public', 'img')
 const MANIFEST = path.join(root, 'src', 'data', 'images.generated.json')
 
 const jobs = [
-  // Set de la campaña «El mate que te debo»: fotografías de la producción de los testimoniales
+  // El sillón: fotografías del set de los testimoniales, alineadas para que el sillón no se mueva
   { name: 'sillon-vacio', file: 'sillon-vacio.jpg', widths: [800, 1200, 1600] },
   { name: 'sillon-amigas', file: 'sillon-amigas.jpg', widths: [800, 1200, 1600] },
-  { name: 'sillon-madre-hija', file: 'sillon-madre-hija.jpg', widths: [800, 1200, 1600] },
+  { name: 'sillon-abuela-nieta', file: 'sillon-abuela-nieta.jpg', widths: [800, 1200, 1600] },
   { name: 'sillon-padre-hijo', file: 'sillon-padre-hijo.jpg', widths: [800, 1200, 1600] },
-  // Key visual de la campaña (Figura 25 de la tesis)
+  // Key visual (Figura 25) y serie gráfica (piezas 7 a 10)
   { name: 'key-visual', file: 'key-visual.jpg', widths: [800, 1280, 1920], quality: 82 },
-  // Kiosco Romance: boceto de la acción de vía pública móvil (capítulo 7)
-  { name: 'kiosco', file: 'kiosco.jpg', widths: [640, 1260] },
-  // Recursos de Romance: logotipo verde y blanco, envase Tradicional y medallón
+  { name: 'grafica-01', file: 'grafica-01.jpg', widths: [640, 1280, 1920], quality: 82 },
+  { name: 'grafica-03', file: 'grafica-03.png', widths: [640, 1280, 1920], quality: 82 },
+  { name: 'grafica-04', file: 'grafica-04.jpg', widths: [640, 1280, 1920], quality: 82 },
+  // Láminas de las piezas (carpeta de anexos)
+  { name: 'pieza-posteos', file: 'pieza-posteos.png', widths: [640, 1280, 2400], quality: 80 },
+  { name: 'pieza-historias', file: 'pieza-historias.jpg', widths: [640, 1280, 1920], quality: 80 },
+  { name: 'pieza-kiosco', file: 'pieza-kiosco.jpg', widths: [640, 1280, 1920], quality: 80 },
+  { name: 'pieza-ndn', file: 'pieza-ndn.png', widths: [640, 1280, 2400], quality: 80 },
+  { name: 'pieza-creevy', file: 'pieza-creevy.png', widths: [640, 1280, 2400], quality: 80 },
+  { name: 'pieza-rappi', file: 'pieza-rappi.png', widths: [640, 1280, 2400], quality: 80 },
+  { name: 'pieza-mercado-ads', file: 'pieza-mercado-ads.png', widths: [640, 1280, 2400], quality: 80 },
+  // Figuras 28 y 29: stand BTL y fotogramas del video de armado
+  { name: 'stand-btl', file: 'stand-btl.jpg', widths: [640, 1280, 1920] },
+  { name: 'btl-fotogramas', file: 'btl-fotogramas.jpg', widths: [640, 1280, 1920] },
+  // Fotogramas de portada de los videos
+  { name: 'poster-lanzamiento', file: 'poster-lanzamiento.jpg', widths: [640, 1280, 1600] },
+  { name: 'poster-armado', file: 'poster-armado.jpg', widths: [640, 1280, 1600] },
+  { name: 'poster-amistad', file: 'poster-amistad.jpg', widths: [640, 1280, 1600] },
+  { name: 'poster-abuela-nieta', file: 'poster-abuela-nieta.jpg', widths: [640, 1280, 1600] },
+  { name: 'poster-padre-hijo', file: 'poster-padre-hijo.jpg', widths: [640, 1280, 1600] },
+  { name: 'poster-cine', file: 'poster-cine.jpg', widths: [640, 1280, 1600] },
+  // Recursos de Romance: logotipo verde y blanco y envase Tradicional
   { name: 'romance-logo-verde', file: 'romance-logo-verde.png', widths: [300, 589], quality: 92 },
   { name: 'romance-logo-blanco', file: 'romance-logo-blanco.png', widths: [300, 589], quality: 92 },
   { name: 'romance-tradicional', file: 'romance-tradicional.png', widths: [320, 620], quality: 88 },
-  // Medallón: recorte cuadrado centrado en el aro (centro ≈ 211, 436 en el envase de 620 px)
-  { name: 'romance-medallon', file: 'romance-tradicional.png', widths: [300], quality: 92, extract: { left: 61, top: 288, width: 300, height: 300 } },
-  { name: 'romance-cebada', file: 'romance-cebada.jpg', widths: [480, 800] },
-  { name: 'romance-cosecha', file: 'romance-cosecha.jpg', widths: [640, 1000] },
-  // Medios: logo oficial de Luzu TV (luzutv.com.ar), solo para identificar el medio propuesto
-  { name: 'medio-luzu-tv', file: 'medio-luzu-tv.png', widths: [280, 560], quality: 92 },
   // Ilustración de las autoras: completa para la ficha
   { name: 'autoras', file: 'autoras.jpg', widths: [320, 640], quality: 90 },
   // Avatar del asistente: recorte centrado en las dos caras
